@@ -30,7 +30,7 @@ load_env() {
     val="${val#"${val%%[![:space:]]*}"}"
     val="${val%"${val##*[![:space:]]}"}"
     if [[ ${#val} -ge 2 ]]; then
-      if [[ "$val" == \"*"\" ]]; then
+      if [[ "$val" == \"*\" ]]; then
         val="${val:1:${#val}-2}"
       elif [[ "$val" == \'*\' ]]; then
         val="${val:1:${#val}-2}"
