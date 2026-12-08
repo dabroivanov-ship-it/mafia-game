@@ -10,6 +10,7 @@ import Faq from './Faq';
 import QuizLeaders from './QuizLeaders';
 import PrivacyPolicy from './PrivacyPolicy';
 import ClanRules from './ClanRules';
+import StreetsGame from './StreetsGame';
 import {
   type InfoSection,
   infoSectionFromPath,
@@ -32,6 +33,7 @@ type InfoHubItem = {
 
 const INFO_HUB_ITEMS: InfoHubItem[] = [
   { section: 'about', title: 'Об игре' },
+  { section: 'streets', title: 'Улицы мафии' },
   { section: 'roles', title: 'Игровые роли' },
   { section: 'rules', title: 'Правила игры' },
   { section: 'aiAgents', title: 'Игры с AI-агентами' },
@@ -105,6 +107,15 @@ export default function Info({
           <p className="muted">{ABOUT_GAME_INTRO}</p>
         </header>
         <AboutGame embedded />
+      </div>
+    );
+  }
+
+  if (section === 'streets') {
+    return (
+      <div className="info-page">
+        {backNav('hub', 'Информация')}
+        <StreetsGame />
       </div>
     );
   }
