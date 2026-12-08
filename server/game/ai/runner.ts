@@ -308,7 +308,13 @@ async function askDeepSeek<T>(
   bot: GamePlayer,
   room: GameRoom,
   instruction: string,
-  trigger?: { authorName: string; authorId: number; text: string; toPlayerId?: number | null },
+  trigger?: {
+    authorName: string;
+    authorId: number;
+    text: string;
+    toPlayerId?: number | null;
+    addressedToBot?: boolean;
+  },
   temperature = 0.45,
   timeoutMs = 22_000
 ): Promise<T | null> {
@@ -433,21 +439,27 @@ async function runBotChatReply(
     await sleep(REPLY_DELAY_MS + Math.random() * 3500);
     if (!isBotChatPhase(room)) return;
 
+    const addressed =
+      msg?.toPlayerId === bot.id || messageMentionsBot(text, bot);
+
     const trigger = {
       authorName: author.username || author.name,
       authorId: author.id,
       text,
       toPlayerId: msg?.toPlayerId ?? null,
+      addressedToBot: addressed,
     };
 
-    const addressed =
-      msg?.toPlayerId === bot.id || messageMentionsBot(text, bot);
+    const instruction = addressed
+      ? `К тебе (${bot.username || bot.name}) обратились лично в чате. Обязательно ответь от первого лица, коротко (до 180 символов), по фактам ЭТОЙ партии: отвечай на реплику или вопрос, не раскрывай свою роль и не признавайся, что ты ИИ. JSON: {"shouldReply":true,"message":"..."}`
+      : room.phase === PHASE.REGISTRATION
+        ? `Игрок написал в чат на регистрации. Коротко ответь как живой игрок за столом (до 140 символов), без мета-речи про ИИ. JSON: {"shouldReply":true,"message":"..."}`
+        : `Игрок написал в чат. Реши, нужен ли ответ по ходу ЭТОЙ партии. Если спам, смайлик, «ок» — {"shouldReply":false}. Иначе коротко (до 180 символов) ответь по фактам, голосам и сводке, без раскрытия своей роли. Не копируй чужие фразы и не пиши «стоит присмотреться». JSON: {"shouldReply":true,"message":"..."}`;
+
     const response = await askDeepSeek<{ shouldReply?: boolean; message?: string }>(
       bot,
       room,
-      room.phase === PHASE.REGISTRATION
-        ? `Игрок написал в чат на регистрации. Коротко ответь как живой игрок за столом (до 140 символов), без мета-речи про ИИ. JSON: {"shouldReply":true,"message":"..."}`
-        : `Игрок написал в чат. Реши, нужен ли ответ по ходу ЭТОЙ партии. Если спам, смайлик, «ок» — {"shouldReply":false}. Иначе коротко (до 180 символов) ответь по фактам, голосам и сводке, без раскрытия своей роли. Не копируй чужие фразы и не пиши «стоит присмотреться». JSON: {"shouldReply":true,"message":"..."}`,
+      instruction,
       trigger,
       0.7,
       CHAT_TIMEOUT_MS

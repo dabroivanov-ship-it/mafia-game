@@ -209,7 +209,13 @@ function formatChatLines(messages: ChatMessage[], limit: number): string {
 export function buildGameContextForBot(
   room: GameRoom,
   bot: GamePlayer,
-  trigger?: { authorName: string; authorId: number; text: string; toPlayerId?: number | null }
+  trigger?: {
+    authorName: string;
+    authorId: number;
+    text: string;
+    toPlayerId?: number | null;
+    addressedToBot?: boolean;
+  }
 ): string {
   const dayNumber = room.nightNumber + (room.phase === PHASE.NIGHT ? 0 : 1);
   const alive = alivePlayers(room, { includeSelf: true });
@@ -334,8 +340,10 @@ export function buildGameContextForBot(
     parts.push(
       `=== Сообщение игрока ===\n${trigger.authorName} (#${trigger.authorId}): «${trigger.text}»`
     );
-    if (trigger.toPlayerId === bot.id) {
-      parts.push('Это обращение лично к тебе — ответь по фактам партии.');
+    if (trigger.addressedToBot || trigger.toPlayerId === bot.id) {
+      parts.push(
+        `Это обращение лично к тебе (ты — ${bot.username || bot.name}). Ответь от первого лица, как живой игрок за этим столом, по фактам ЭТОЙ партии, не раскрывая своей роли.`
+      );
     }
   }
 
