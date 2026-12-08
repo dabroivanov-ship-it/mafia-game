@@ -17,6 +17,7 @@ const sitemapEntries = [
   { path: '/', changefreq: 'daily', priority: 1.0 },
   { path: '/info', changefreq: 'weekly', priority: 0.9 },
   { path: '/info/about', changefreq: 'monthly', priority: 0.85 },
+  { path: '/info/streets', changefreq: 'monthly', priority: 0.85 },
   { path: '/info/rules', changefreq: 'weekly', priority: 0.9 },
   { path: '/info/roles', changefreq: 'weekly', priority: 0.9 },
   { path: '/info/ai', changefreq: 'weekly', priority: 0.85 },
@@ -29,6 +30,14 @@ const sitemapEntries = [
 ];
 
 const lastmod = new Date().toISOString().slice(0, 10);
+
+const xmlEscape = (value) =>
+  String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
 
 const robotsTxt = `# robots.txt — Мафия онлайн
 # ${origin}
@@ -63,7 +72,7 @@ const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 ${sitemapEntries
   .map(
     (entry) => `  <url>
-    <loc>${origin}${entry.path}</loc>
+    <loc>${xmlEscape(origin)}${entry.path}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>${entry.changefreq}</changefreq>
     <priority>${entry.priority.toFixed(2)}</priority>

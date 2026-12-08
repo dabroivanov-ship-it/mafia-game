@@ -27,6 +27,12 @@ load_env() {
     key="${key%"${key##*[![:space:]]}"}"
     key="${key#"${key%%[![:space:]]*}"}"
     [[ "$key" =~ ^[A-Za-z_][A-Za-z0-9_]*$ ]] || continue
+    case "$key" in
+      PATH|IFS|BASH_ENV|ENV|LD_PRELOAD|LD_LIBRARY_PATH|SHELLOPTS|BASHOPTS|CDPATH|GLOBIGNORE|PROMPT_COMMAND|PS1|PS4|NODE_OPTIONS|NODE_PATH)
+        echo "WARN: пропускаю зарезервированную переменную $key из server/.env" >&2
+        continue
+        ;;
+    esac
     val="${val#"${val%%[![:space:]]*}"}"
     val="${val%"${val##*[![:space:]]}"}"
     if [[ ${#val} -ge 2 ]]; then

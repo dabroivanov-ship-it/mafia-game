@@ -63,17 +63,17 @@ prompt_value() {
   fi
   if ! is_interactive; then
     if [[ -n "$default_value" ]]; then
-      eval "$var_name=\"\$default_value\""
+      printf -v "$var_name" '%s' "$default_value"
       return 0
     fi
     die "Не задан $var_name. Задайте переменную окружения или запустите интерактивно."
   fi
   if [[ -n "$default_value" ]]; then
     read -r -p "$prompt_text [$default_value]: " reply
-    eval "$var_name=\"\${reply:-$default_value}\""
+    printf -v "$var_name" '%s' "${reply:-$default_value}"
   else
     read -r -p "$prompt_text: " reply
-    eval "$var_name=\"\$reply\""
+    printf -v "$var_name" '%s' "$reply"
   fi
 }
 
@@ -87,7 +87,7 @@ prompt_secret() {
   fi
   read -r -s -p "$prompt_text: " reply
   echo
-  eval "$var_name=\"\$reply\""
+  printf -v "$var_name" '%s' "$reply"
 }
 
 prompt_yes_no() {
@@ -97,9 +97,9 @@ prompt_yes_no() {
   fi
   if ! is_interactive; then
     if [[ "$default_yes" == "y" ]]; then
-      eval "$var_name=1"
+      printf -v "$var_name" '%s' 1
     else
-      eval "$var_name=0"
+      printf -v "$var_name" '%s' 0
     fi
     return 0
   fi
@@ -109,8 +109,8 @@ prompt_yes_no() {
     read -r -p "$prompt_text ($hint): " reply
     reply="${reply:-$default_yes}"
     case "${reply,,}" in
-      y|yes|д|да) eval "$var_name=1"; return 0 ;;
-      n|no|н|нет) eval "$var_name=0"; return 0 ;;
+      y|yes|д|да) printf -v "$var_name" '%s' 1; return 0 ;;
+      n|no|н|нет) printf -v "$var_name" '%s' 0; return 0 ;;
       *) echo "Введите y или n" ;;
     esac
   done
@@ -133,7 +133,9 @@ normalize_domain() {
   raw="${raw#http://}"
   raw="${raw%%/*}"
   raw="${raw#www.}"
-  echo "$raw" | tr '[:upper:]' '[:lower:]'
+  raw="$(echo "$raw" | tr '[:upper:]' '[:lower:]')"
+  [[ "$raw" =~ ^[a-z0-9.-]+$ ]] || die "Недопустимый домен: $raw"
+  echo "$raw"
 }
 
 wait_for_apt_lock() {
@@ -327,7 +329,12 @@ install_system_packages() {
 
   if ! command -v node >/dev/null 2>&1 || [[ "$(node -p 'process.versions.node.split(".")[0]')" -lt 18 ]]; then
     log "Node.js 20"
-    curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
+    local setup_script
+    setup_script="$(mktemp /tmp/nodesource-setup.XXXXXX)"
+    # Отдельная загрузка: при ошибке curl частичный скрипт не выполнится.
+    curl -fsSL https://deb.nodesource.com/setup_20.x -o "$setup_script"
+    bash "$setup_script"
+    rm -f "$setup_script"
     apt_get install -y -qq nodejs
   else
     log "Node.js уже установлен: $(node -v)"
@@ -378,12 +385,13 @@ set_env_value() {
   fi
   local escaped="${value//\\/\\\\}"
   escaped="${escaped//&/\\&}"
+  escaped="${escaped//|/\\|}"
   if grep -q "^${key}=" "$file"; then
     sed -i "s|^${key}=.*|${key}=${escaped}|" "$file"
   elif grep -q "^# ${key}=" "$file"; then
     sed -i "s|^# ${key}=.*|${key}=${escaped}|" "$file"
   else
-    echo "${key}=${value}" >>"$file"
+    printf '%s=%s\n' "$key" "$value" >>"$file"
   fi
 }
 
@@ -403,6 +411,7 @@ setup_env_file() {
   else
     log "Обновление server/.env (файл уже существует)"
   fi
+  chmod 600 "$env_file"
 
   local site_url="https://${DOMAIN}"
   local jwt
@@ -490,8 +499,11 @@ setup_pm2() {
   pm2 start ecosystem.config.cjs --update-env
   pm2 save
 
-  local startup_cmd
-  startup_cmd="$(pm2 startup systemd -u "${SUDO_USER:-root}" --hp "$(eval echo "~${SUDO_USER:-root}")" 2>/dev/null | grep '^sudo' || true)"
+  local run_user="${SUDO_USER:-root}"
+  local run_home startup_cmd
+  run_home="$(getent passwd "$run_user" 2>/dev/null | cut -d: -f6 || true)"
+  [[ -n "$run_home" ]] || run_home="/root"
+  startup_cmd="$(pm2 startup systemd -u "$run_user" --hp "$run_home" 2>/dev/null | grep '^sudo' || true)"
   if [[ -n "$startup_cmd" ]]; then
     echo
     warn "Автозапуск после перезагрузки — выполните отдельно:"
