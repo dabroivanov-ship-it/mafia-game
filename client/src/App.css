@@ -5412,36 +5412,39 @@ html.telegram-webapp .app-body {
   flex-shrink: 0;
 }
 
-.lobby-streets {
-  margin: 0 0 18px;
+.auth-streets {
+  margin: 0 auto 18px;
+  max-width: 420px;
+  text-align: center;
 }
 
-.lobby-streets-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  width: 100%;
+.auth-streets-link {
+  display: block;
   padding: 16px 18px;
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
   border-radius: var(--radius);
-  background: var(--bg-card);
-  box-shadow: var(--shadow);
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg-card));
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s;
 }
 
-.lobby-streets-body {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
+.auth-streets-link:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, var(--bg-card));
 }
 
-.lobby-streets-body strong {
+.auth-streets-title {
+  display: block;
   font-size: 1.05rem;
+  font-weight: 600;
 }
 
-.lobby-streets-body .muted {
+.auth-streets-subtitle {
+  display: block;
+  margin-top: 2px;
   font-size: 0.9rem;
+  color: var(--text-muted);
 }
 
 .lobby-mail-notice-icon {

@@ -599,6 +599,16 @@ export default function Auth({ onSuccess, branding = DEFAULT_SITE_BRANDING }: Au
 
 
       </div>
+
+      <div className="auth-streets">
+        <a href="/streets" className="auth-streets-link">
+          <span className="auth-streets-title">Улицы мафии</span>
+          <span className="auth-streets-subtitle">
+            Одиночные детективы — играйте прямо в браузере, без регистрации
+          </span>
+        </a>
+      </div>
+
       <footer className="auth-online-footer">
         {siteStats ? (
           <SiteServerStats stats={siteStats} onlineHref="/online" />

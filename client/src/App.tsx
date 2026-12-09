@@ -1105,10 +1105,6 @@ export default function App() {
             announcement={lobbyAnnouncement}
             onJoin={joinRoom}
             onOpenOnlineUsers={() => setLobbyScreen('online-users')}
-            onOpenStreets={() => {
-              window.history.pushState(null, '', '/streets');
-              setView('streets');
-            }}
           />
         )}
         {view === 'lobby' && lobbyScreen === 'online-users' && (
