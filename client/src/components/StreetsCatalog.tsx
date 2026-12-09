@@ -70,9 +70,9 @@ export default function StreetsCatalog({ onBack }: StreetsCatalogProps) {
     });
   }, []);
 
-  const active = GAMES.find((game) => game.id === activeId && game.kind === 'inline' && game.content);
+  const active = GAMES.find((game) => game.id === activeId);
 
-  if (active) {
+  if (active && active.kind === 'inline' && active.content) {
     return (
       <div className="streets-page">
         <nav className="info-back">
