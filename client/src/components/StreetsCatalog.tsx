@@ -44,7 +44,7 @@ export default function StreetsCatalog({ onBack }: StreetsCatalogProps) {
 
       <header className="page-header">
         <h1>Улицы мафии</h1>
-        <p className="muted">Детективные игры для одного — прямо в браузере, без регистрации</p>
+        <p className="muted">Расследуйте самостоятельно или соберите компанию.</p>
       </header>
 
       <div className="streets-grid">

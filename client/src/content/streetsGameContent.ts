@@ -7,6 +7,8 @@ export interface StreetsChoice {
   gain?: string;
   /** Улики, без которых выбор недоступен. */
   requires?: string[];
+  /** Текст результата действия (показывается перед переходом). */
+  result?: string;
 }
 
 export interface StreetsScene {
@@ -23,7 +25,6 @@ export interface StreetsCaseBrief {
   subtitle: string;
   formatLine: string;
   duration: string;
-  devices: string;
   known: string[];
   awaits: string[];
   prepare: string[];
@@ -34,9 +35,8 @@ export const STREETS_CASE: StreetsCaseBrief = {
   kicker: 'Интерактивный детектив',
   title: 'Улицы мафии',
   subtitle: 'Двойной выстрел у пятого причала',
-  formatLine: 'Для одного игрока · В браузере · 16+',
+  formatLine: 'Для одного игрока · 16+',
   duration: '≈ 20 минут',
-  devices: 'Телефон, планшет или компьютер',
   known: [
     'Дождь смыл следы у пятого причала. Казначей семьи Морено — Сильвестро «Бухгалтер» Морено — лежит между ящиками, убит двумя выстрелами в грудь.',
     'Полицейский катер уже у берега, но квартал молчит: здесь не принято разговаривать с законом.',
@@ -89,8 +89,18 @@ export const STREETS_SCENES: StreetsScene[] = [
       'Между досок блестит стреляная гильза 9 мм. На запястье жертвы — разбитые часы: стрелки замерли на 02:47.',
     ],
     choices: [
-      { label: 'Подобрать гильзу', gain: 'shell', next: 'intro' },
-      { label: 'Снять часы как улику', gain: 'watch', next: 'intro' },
+      {
+        label: 'Подобрать гильзу',
+        gain: 'shell',
+        next: 'intro',
+        result: 'Вы поднимаете гильзу 9 мм. На донышке — клеймо «М», каким метят патроны наёмники Вико «Крысы».',
+      },
+      {
+        label: 'Снять часы как улику',
+        gain: 'watch',
+        next: 'intro',
+        result: 'Часы Сильвестро остановились на 02:47 — в это время его и настигли выстрелы.',
+      },
       { label: 'Вернуться', next: 'intro' },
     ],
   },
@@ -102,8 +112,18 @@ export const STREETS_SCENES: StreetsScene[] = [
       'Под утро здесь сидели двое. Бармен явно что-то знает, но не торопится делиться.',
     ],
     choices: [
-      { label: 'Расспросить про ночь', gain: 'witness', next: 'intro' },
-      { label: 'Надавить на бармена', gain: 'alibi', next: 'intro' },
+      {
+        label: 'Расспросить про ночь',
+        gain: 'witness',
+        next: 'intro',
+        result: 'Бармен мнётся, потом тихо говорит: под утро у стойки сидели двое и о чём-то громко спорили.',
+      },
+      {
+        label: 'Надавить на бармена',
+        gain: 'alibi',
+        next: 'intro',
+        result: 'Под давлением он признаёт: Данте, сын казначея, ушёл из бара за двадцать минут до выстрелов.',
+      },
       { label: 'Вернуться', next: 'intro' },
     ],
   },
@@ -115,8 +135,18 @@ export const STREETS_SCENES: StreetsScene[] = [
       'Сейф приоткрыт, но пуст. Кто-то уже успел здесь побывать.',
     ],
     choices: [
-      { label: 'Изучить гроссбух', gain: 'ledger', next: 'intro' },
-      { label: 'Прочитать записку', gain: 'note', next: 'intro' },
+      {
+        label: 'Изучить гроссбух',
+        gain: 'ledger',
+        next: 'intro',
+        result: 'В гроссбухе не хватает страницы — именно той, где Бухгалтер вёл расчёты с «Крысой».',
+      },
+      {
+        label: 'Прочитать записку',
+        gain: 'note',
+        next: 'intro',
+        result: 'На записке угроза: «Бухгалтер, не занижай долю Вико. Иначе тебя найдут у причала».',
+      },
       { label: 'Вернуться', next: 'intro' },
     ],
   },

@@ -13,12 +13,14 @@ export default function StreetsGame() {
   const [started, setStarted] = useState(false);
   const [sceneId, setSceneId] = useState(START_SCENE_ID);
   const [evidence, setEvidence] = useState<string[]>([]);
+  const [result, setResult] = useState<{ text: string; next: string } | null>(null);
 
   const scene = STREETS_SCENES.find((s) => s.id === sceneId);
 
   const begin = () => {
     setEvidence([]);
     setSceneId(START_SCENE_ID);
+    setResult(null);
     setStarted(true);
   };
 
@@ -26,6 +28,7 @@ export default function StreetsGame() {
     setStarted(false);
     setEvidence([]);
     setSceneId(START_SCENE_ID);
+    setResult(null);
   };
 
   const choose = (choice: StreetsChoice) => {
@@ -33,7 +36,19 @@ export default function StreetsGame() {
     if (gain) {
       setEvidence((prev) => (prev.includes(gain) ? prev : [...prev, gain]));
     }
+    if (choice.result) {
+      setResult({ text: choice.result, next: choice.next });
+      return;
+    }
+    setResult(null);
     setSceneId(choice.next);
+  };
+
+  const continueFromResult = () => {
+    if (!result) return;
+    const next = result.next;
+    setResult(null);
+    setSceneId(next);
   };
 
   if (!started) {
@@ -46,7 +61,6 @@ export default function StreetsGame() {
         <div className="streets-case__meta">
           <span>{STREETS_CASE.formatLine}</span>
           <span>{STREETS_CASE.duration}</span>
-          <span>{STREETS_CASE.devices}</span>
         </div>
 
         <section className="streets-case__block">
@@ -119,42 +133,53 @@ export default function StreetsGame() {
         </div>
       )}
 
-      {scene.choices && (
+      {result ? (
         <div className="streets-choices">
-          {scene.choices.map((choice) => {
-            const unmet = (choice.requires ?? []).filter((id) => !evidence.includes(id));
-            const locked = unmet.length > 0;
-            return (
-              <button
-                key={choice.label}
-                type="button"
-                className="btn streets-choice"
-                disabled={locked}
-                onClick={() => choose(choice)}
-              >
-                <span>{choice.label}</span>
-                {locked && <span className="streets-choice__hint">Нужно больше улик</span>}
-              </button>
-            );
-          })}
-        </div>
-      )}
-
-      {scene.verdict ? (
-        <div className="streets-actions">
-          <button type="button" className="btn btn-ghost" onClick={reset}>
-            ← К делу
-          </button>
-          <button type="button" className="btn btn-primary" onClick={begin}>
-            Начать заново
+          <div className="streets-result">{result.text}</div>
+          <button type="button" className="btn btn-primary" onClick={continueFromResult}>
+            Продолжить →
           </button>
         </div>
       ) : (
-        <div className="streets-reset">
-          <button type="button" className="btn btn-ghost btn-sm" onClick={reset}>
-            Сбросить дело
-          </button>
-        </div>
+        <>
+          {scene.choices && (
+            <div className="streets-choices">
+              {scene.choices.map((choice) => {
+                const unmet = (choice.requires ?? []).filter((id) => !evidence.includes(id));
+                const locked = unmet.length > 0;
+                return (
+                  <button
+                    key={choice.label}
+                    type="button"
+                    className="btn streets-choice"
+                    disabled={locked}
+                    onClick={() => choose(choice)}
+                  >
+                    <span>{choice.label}</span>
+                    {locked && <span className="streets-choice__hint">Нужно больше улик</span>}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          {scene.verdict ? (
+            <div className="streets-actions">
+              <button type="button" className="btn btn-ghost" onClick={reset}>
+                ← К делу
+              </button>
+              <button type="button" className="btn btn-primary" onClick={begin}>
+                Начать заново
+              </button>
+            </div>
+          ) : (
+            <div className="streets-reset">
+              <button type="button" className="btn btn-ghost btn-sm" onClick={reset}>
+                Сбросить дело
+              </button>
+            </div>
+          )}
+        </>
       )}
     </div>
   );
