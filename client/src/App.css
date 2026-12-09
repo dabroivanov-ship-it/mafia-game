@@ -5412,6 +5412,38 @@ html.telegram-webapp .app-body {
   flex-shrink: 0;
 }
 
+.lobby-streets {
+  margin: 0 0 18px;
+}
+
+.lobby-streets-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  box-shadow: var(--shadow);
+}
+
+.lobby-streets-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.lobby-streets-body strong {
+  font-size: 1.05rem;
+}
+
+.lobby-streets-body .muted {
+  font-size: 0.9rem;
+}
+
 .lobby-mail-notice-icon {
   font-size: 1.4rem;
 }

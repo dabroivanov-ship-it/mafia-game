@@ -28,6 +28,7 @@ interface LobbyProps {
   announcement?: LobbyAnnouncement | null;
   onJoin: (roomId: number) => void;
   onOpenOnlineUsers?: () => void;
+  onOpenStreets?: () => void;
 }
 
 function RoomCard({
@@ -72,6 +73,7 @@ export default function Lobby({
   announcement = null,
   onJoin,
   onOpenOnlineUsers,
+  onOpenStreets,
 }: LobbyProps) {
   const gameRooms = rooms.filter((r) => r.kind === 'game');
   const chatRooms = rooms.filter((r) => r.kind === 'chat');
@@ -92,6 +94,20 @@ export default function Lobby({
           </span>
           <p>{announcement.text}</p>
         </div>
+      )}
+
+      {onOpenStreets && (
+        <section className="lobby-streets">
+          <div className="lobby-streets-card">
+            <div className="lobby-streets-body">
+              <strong>Улицы мафии</strong>
+              <span className="muted">Одиночные детективы: расследуйте убийства прямо в браузере</span>
+            </div>
+            <button type="button" className="btn btn-primary" onClick={onOpenStreets}>
+              Играть
+            </button>
+          </div>
+        </section>
       )}
 
       <section className="lobby-rooms-section">
