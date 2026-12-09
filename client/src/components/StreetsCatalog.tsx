@@ -1,33 +1,71 @@
 import { useEffect, useState } from 'react';
 import StreetsGame from './StreetsGame';
+import { STREETS_CASE, STREETS_EVIDENCE_LABELS, STREETS_SCENES } from '../content/streetsGameContent';
+import { GRANIT_CASE, GRANIT_EVIDENCE_LABELS, GRANIT_SCENES } from '../content/granitGameContent';
+import type { DetectiveGameContent } from '../content/detectiveGame';
 import { updatePageMeta } from '../seo';
 import './StreetsCatalog.css';
+
+interface GameEntry {
+  id: string;
+  content: DetectiveGameContent;
+  kicker: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  meta: string[];
+}
+
+const GAMES: GameEntry[] = [
+  {
+    id: 'streets',
+    content: { case: STREETS_CASE, evidenceLabels: STREETS_EVIDENCE_LABELS, scenes: STREETS_SCENES },
+    kicker: 'ОДИНОЧНОЕ РАССЛЕДОВАНИЕ · 16+',
+    title: 'Улицы мафии',
+    subtitle: 'Двойной выстрел у пятого причала',
+    description:
+      'Дождь смыл следы у причала. Казначей семьи Морено убит двумя выстрелами. Осмотрите место, надавите на бармена, загляните в контору — и назовите виновного до приезда прокуратуры.',
+    meta: ['Игроки: 1', 'Время: ≈ 20 мин.', 'Браузер'],
+  },
+  {
+    id: 'granit',
+    content: { case: GRANIT_CASE, evidenceLabels: GRANIT_EVIDENCE_LABELS, scenes: GRANIT_SCENES },
+    kicker: 'ОДИНОЧНОЕ РАССЛЕДОВАНИЕ · 16+',
+    title: 'Гранит: мёртвый штиль',
+    subtitle: 'Восемь человек в дрейфующем судне',
+    description:
+      'Шторм сорвал антенну и сломал винт. Капитан мёртв, среди экипажа — двое предателей. Проверяйте ночью, допрашивайте днём и назовите обоих, пока не поздно.',
+    meta: ['Игроки: 1', 'Время: ≈ 40 мин.', 'Браузер'],
+  },
+];
 
 interface StreetsCatalogProps {
   onBack?: () => void;
 }
 
 export default function StreetsCatalog({ onBack }: StreetsCatalogProps) {
-  const [playing, setPlaying] = useState(false);
+  const [activeId, setActiveId] = useState<string | null>(null);
 
   useEffect(() => {
     updatePageMeta({
       title: 'Улицы мафии — детективные игры',
       description:
-        'Одиночный текстовый детектив в мафиозном квартале: расследуйте убийство казначея, соберите улики и назовите виновного.',
+        'Одиночные текстовые детективы: расследуйте убийство казначея или саботаж на дрейфующем судне.',
       path: '/streets',
     });
   }, []);
 
-  if (playing) {
+  const active = GAMES.find((game) => game.id === activeId);
+
+  if (active) {
     return (
       <div className="streets-page">
         <nav className="info-back">
-          <button type="button" className="btn btn-ghost btn-sm" onClick={() => setPlaying(false)}>
+          <button type="button" className="btn btn-ghost btn-sm" onClick={() => setActiveId(null)}>
             ← Все дела
           </button>
         </nav>
-        <StreetsGame />
+        <StreetsGame content={active.content} />
       </div>
     );
   }
@@ -48,23 +86,22 @@ export default function StreetsCatalog({ onBack }: StreetsCatalogProps) {
       </header>
 
       <div className="streets-grid">
-        <article className="streets-card">
-          <div className="streets-card__kicker">ОДИНОЧНОЕ РАССЛЕДОВАНИЕ · 16+</div>
-          <h2 className="streets-card__title">Улицы мафии</h2>
-          <p className="streets-card__subtitle">Двойной выстрел у пятого причала</p>
-          <p className="streets-card__desc">
-            Дождь смыл следы у причала. Казначей семьи Морено убит двумя выстрелами. Осмотрите место,
-            надавите на бармена, загляните в контору — и назовите виновного до приезда прокуратуры.
-          </p>
-          <div className="streets-card__meta">
-            <span>Игроки: 1</span>
-            <span>Время: ≈ 20 мин.</span>
-            <span>Браузер</span>
-          </div>
-          <button type="button" className="btn btn-primary" onClick={() => setPlaying(true)}>
-            Открыть дело
-          </button>
-        </article>
+        {GAMES.map((game) => (
+          <article key={game.id} className="streets-card">
+            <div className="streets-card__kicker">{game.kicker}</div>
+            <h2 className="streets-card__title">{game.title}</h2>
+            <p className="streets-card__subtitle">{game.subtitle}</p>
+            <p className="streets-card__desc">{game.description}</p>
+            <div className="streets-card__meta">
+              {game.meta.map((meta) => (
+                <span key={meta}>{meta}</span>
+              ))}
+            </div>
+            <button type="button" className="btn btn-primary" onClick={() => setActiveId(game.id)}>
+              Открыть дело
+            </button>
+          </article>
+        ))}
       </div>
     </div>
   );

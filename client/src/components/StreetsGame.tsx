@@ -1,21 +1,20 @@
 import { useState } from 'react';
-import {
-  STREETS_CASE,
-  STREETS_EVIDENCE_LABELS,
-  STREETS_SCENES,
-  type StreetsChoice,
-} from '../content/streetsGameContent';
+import type { DetectiveChoice, DetectiveGameContent } from '../content/detectiveGame';
 import './StreetsGame.css';
 
 const START_SCENE_ID = 'intro';
 
-export default function StreetsGame() {
+interface StreetsGameProps {
+  content: DetectiveGameContent;
+}
+
+export default function StreetsGame({ content }: StreetsGameProps) {
   const [started, setStarted] = useState(false);
   const [sceneId, setSceneId] = useState(START_SCENE_ID);
   const [evidence, setEvidence] = useState<string[]>([]);
   const [result, setResult] = useState<{ text: string; next: string } | null>(null);
 
-  const scene = STREETS_SCENES.find((s) => s.id === sceneId);
+  const scene = content.scenes.find((s) => s.id === sceneId);
 
   const begin = () => {
     setEvidence([]);
@@ -31,7 +30,7 @@ export default function StreetsGame() {
     setResult(null);
   };
 
-  const choose = (choice: StreetsChoice) => {
+  const choose = (choice: DetectiveChoice) => {
     const gain = choice.gain;
     if (gain) {
       setEvidence((prev) => (prev.includes(gain) ? prev : [...prev, gain]));
@@ -54,18 +53,18 @@ export default function StreetsGame() {
   if (!started) {
     return (
       <div className="streets-case">
-        <div className="streets-case__kicker">{STREETS_CASE.kicker}</div>
-        <h1 className="streets-case__title">{STREETS_CASE.title}</h1>
-        <p className="streets-case__subtitle">{STREETS_CASE.subtitle}</p>
+        <div className="streets-case__kicker">{content.case.kicker}</div>
+        <h1 className="streets-case__title">{content.case.title}</h1>
+        <p className="streets-case__subtitle">{content.case.subtitle}</p>
 
         <div className="streets-case__meta">
-          <span>{STREETS_CASE.formatLine}</span>
-          <span>{STREETS_CASE.duration}</span>
+          <span>{content.case.formatLine}</span>
+          <span>{content.case.duration}</span>
         </div>
 
         <section className="streets-case__block">
           <h2>Что известно до начала</h2>
-          {STREETS_CASE.known.map((p) => (
+          {content.case.known.map((p) => (
             <p key={p.slice(0, 32)}>{p}</p>
           ))}
         </section>
@@ -73,7 +72,7 @@ export default function StreetsGame() {
         <section className="streets-case__block">
           <h2>Что вас ждёт</h2>
           <ul>
-            {STREETS_CASE.awaits.map((p) => (
+            {content.case.awaits.map((p) => (
               <li key={p.slice(0, 32)}>{p}</li>
             ))}
           </ul>
@@ -82,7 +81,7 @@ export default function StreetsGame() {
         <section className="streets-case__block">
           <h2>Как подготовиться</h2>
           <ul>
-            {STREETS_CASE.prepare.map((p) => (
+            {content.case.prepare.map((p) => (
               <li key={p.slice(0, 32)}>{p}</li>
             ))}
           </ul>
@@ -90,7 +89,7 @@ export default function StreetsGame() {
 
         <section className="streets-case__block">
           <h2>Завязка</h2>
-          {STREETS_CASE.prologue.map((p) => (
+          {content.case.prologue.map((p) => (
             <p key={p.slice(0, 32)}>{p}</p>
           ))}
         </section>
@@ -114,7 +113,7 @@ export default function StreetsGame() {
           ) : (
             evidence.map((id) => (
               <span key={id} className="streets-chip">
-                {STREETS_EVIDENCE_LABELS[id] ?? id}
+                {content.evidenceLabels[id] ?? id}
               </span>
             ))
           )}
