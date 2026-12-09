@@ -8,7 +8,9 @@ import './StreetsCatalog.css';
 
 interface GameEntry {
   id: string;
-  content: DetectiveGameContent;
+  kind: 'inline' | 'link';
+  content?: DetectiveGameContent;
+  href?: string;
   kicker: string;
   title: string;
   subtitle: string;
@@ -19,6 +21,7 @@ interface GameEntry {
 const GAMES: GameEntry[] = [
   {
     id: 'streets',
+    kind: 'inline',
     content: { case: STREETS_CASE, evidenceLabels: STREETS_EVIDENCE_LABELS, scenes: STREETS_SCENES },
     kicker: 'ОДИНОЧНОЕ РАССЛЕДОВАНИЕ · 16+',
     title: 'Улицы мафии',
@@ -29,6 +32,7 @@ const GAMES: GameEntry[] = [
   },
   {
     id: 'granit',
+    kind: 'inline',
     content: { case: GRANIT_CASE, evidenceLabels: GRANIT_EVIDENCE_LABELS, scenes: GRANIT_SCENES },
     kicker: 'ОДИНОЧНОЕ РАССЛЕДОВАНИЕ · 16+',
     title: 'Гранит: мёртвый штиль',
@@ -36,6 +40,17 @@ const GAMES: GameEntry[] = [
     description:
       'Шторм сорвал антенну и сломал винт. Капитан мёртв, среди экипажа — двое предателей. Проверяйте ночью, допрашивайте днём и назовите обоих, пока не поздно.',
     meta: ['Игроки: 1', 'Время: ≈ 40 мин.', 'Браузер'],
+  },
+  {
+    id: '10krasotok',
+    kind: 'link',
+    href: '/games/10krasotok/play.html',
+    kicker: 'ДЕТЕКТИВНАЯ ИГРА · 16+',
+    title: '10 красоток',
+    subtitle: 'Дело об одиннадцатой',
+    description:
+      'Десять женщин возвращаются на юбилей закрытого приёма. Одна из гостий мертва, а зеркала начинают показывать ночь, которую все старались забыть. Соберите улики, восстановите хронологию и назовите убийцу.',
+    meta: ['Игроки: 1', 'Время: 90–120 мин.', 'Браузер'],
   },
 ];
 
@@ -55,7 +70,7 @@ export default function StreetsCatalog({ onBack }: StreetsCatalogProps) {
     });
   }, []);
 
-  const active = GAMES.find((game) => game.id === activeId);
+  const active = GAMES.find((game) => game.id === activeId && game.kind === 'inline' && game.content);
 
   if (active) {
     return (
@@ -97,9 +112,19 @@ export default function StreetsCatalog({ onBack }: StreetsCatalogProps) {
                 <span key={meta}>{meta}</span>
               ))}
             </div>
-            <button type="button" className="btn btn-primary" onClick={() => setActiveId(game.id)}>
-              Открыть дело
-            </button>
+            {game.kind === 'inline' ? (
+              <button type="button" className="btn btn-primary" onClick={() => setActiveId(game.id)}>
+                Открыть дело
+              </button>
+            ) : (
+              <a
+                className="btn btn-primary"
+                href={game.href}
+                style={{ display: 'inline-block', textDecoration: 'none' }}
+              >
+                Открыть дело
+              </a>
+            )}
           </article>
         ))}
       </div>
