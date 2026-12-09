@@ -13,11 +13,23 @@ export default function StreetsGame({ content }: StreetsGameProps) {
   const [sceneId, setSceneId] = useState(START_SCENE_ID);
   const [evidence, setEvidence] = useState<string[]>([]);
   const [result, setResult] = useState<{ text: string; next: string } | null>(null);
+  const [journal, setJournal] = useState<{ label: string; text: string }[]>([]);
+  const [journalOpen, setJournalOpen] = useState(false);
 
   const scene = content.scenes.find((s) => s.id === sceneId);
 
+  const actionWord = (n: number) => {
+    const mod10 = n % 10;
+    const mod100 = n % 100;
+    if (mod10 === 1 && mod100 !== 11) return 'действие';
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'действия';
+    return 'действий';
+  };
+
   const begin = () => {
     setEvidence([]);
+    setJournal([]);
+    setJournalOpen(false);
     setSceneId(START_SCENE_ID);
     setResult(null);
     setStarted(true);
@@ -26,6 +38,8 @@ export default function StreetsGame({ content }: StreetsGameProps) {
   const reset = () => {
     setStarted(false);
     setEvidence([]);
+    setJournal([]);
+    setJournalOpen(false);
     setSceneId(START_SCENE_ID);
     setResult(null);
   };
@@ -35,6 +49,7 @@ export default function StreetsGame({ content }: StreetsGameProps) {
     if (gain) {
       setEvidence((prev) => (prev.includes(gain) ? prev : [...prev, gain]));
     }
+    setJournal((prev) => [...prev, { label: choice.label, text: choice.result ?? '' }]);
     if (choice.result) {
       setResult({ text: choice.result, next: choice.next });
       return;
@@ -119,6 +134,32 @@ export default function StreetsGame({ content }: StreetsGameProps) {
           )}
         </div>
       </header>
+
+      {journal.length > 0 && (
+        <section className="streets-journal">
+          <button
+            type="button"
+            className="streets-journal__toggle"
+            onClick={() => setJournalOpen((open) => !open)}
+            aria-expanded={journalOpen}
+          >
+            <span>
+              Журнал расследования · {journal.length} {actionWord(journal.length)}
+            </span>
+            <span aria-hidden="true">{journalOpen ? '▾' : '▸'}</span>
+          </button>
+          {journalOpen && (
+            <ol className="streets-journal__list">
+              {journal.map((entry, index) => (
+                <li key={index} className="streets-journal__item">
+                  <div className="streets-journal__label">{entry.label}</div>
+                  {entry.text && <div className="streets-journal__text">{entry.text}</div>}
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
+      )}
 
       <div className="streets-scene__body">
         {scene.paragraphs.map((p) => (
