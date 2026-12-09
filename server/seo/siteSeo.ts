@@ -21,6 +21,7 @@ export const OG_IMAGE_PATH = '/og-image.png';
 /** Public pages that should be indexed (SPA routes with meaningful content). */
 export const SITEMAP_ENTRIES: SitemapEntry[] = [
   { path: '/', changefreq: 'daily', priority: 1.0 },
+  { path: '/streets', changefreq: 'weekly', priority: 0.9 },
   { path: '/info', changefreq: 'weekly', priority: 0.9 },
   { path: '/info/about', changefreq: 'monthly', priority: 0.85 },
   { path: '/info/rules', changefreq: 'weekly', priority: 0.9 },
@@ -42,6 +43,12 @@ const PUBLIC_PAGE_META: Record<string, PublicPageMeta> = {
     title: SITE_NAME,
     description: SITE_DEFAULT_DESCRIPTION,
     path: '/',
+  },
+  '/streets': {
+    title: 'Улицы мафии — детективные игры',
+    description:
+      'Одиночные текстовые детективы: расследуйте убийство казначея или саботаж на дрейфующем судне.',
+    path: '/streets',
   },
   '/info': {
     title: 'Информация об игре',
