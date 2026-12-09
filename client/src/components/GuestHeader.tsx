@@ -3,6 +3,7 @@ import { DEFAULT_SITE_BRANDING } from '../siteBranding';
 import SiteLogo from './SiteLogo';
 
 const GUEST_NAV = [
+  { href: '/streets', label: 'Улицы мафии' },
   { href: '/info/rules', label: 'Правила' },
   { href: '/info/rating', label: 'Лидеры' },
   { href: '/info/faq', label: 'FAQ' },
