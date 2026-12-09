@@ -869,6 +869,21 @@ export interface AdminStatsDayPoint {
   active: number;
 }
 
+export interface AdminSystemInfo {
+  platform: string;
+  arch: string;
+  hostname: string;
+  nodeVersion: string;
+  uptimeSec: number;
+  cpus: number;
+  loadAvg: [number, number, number];
+  memTotal: number;
+  memFree: number;
+  memUsed: number;
+  memUsedPercent: number;
+  rss: number;
+}
+
 export interface AdminSiteStats {
   usersTotal: number;
   usersOnline: number;
@@ -890,6 +905,7 @@ export interface AdminSiteStats {
   seriesLast7Days: AdminStatsDayPoint[];
   authProviders: { telegram: number; vk: number; email: number };
   gamesByWinner: { mafia: number; town: number; draw: number };
+  system?: AdminSystemInfo;
 }
 
 export async function fetchAdminStats(): Promise<AdminSiteStats> {

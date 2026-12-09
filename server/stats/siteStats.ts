@@ -2,6 +2,7 @@ import db from '../auth/db.js';
 import { getOnlineUserCount } from '../presence.js';
 import { countPublishedNews } from '../news/store.js';
 import { countViolations } from '../moderation/violationLog.js';
+import { getSystemInfo, type SystemInfo } from './systemInfo.js';
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS site_counters (
@@ -47,6 +48,7 @@ export interface AdminSiteStats {
   seriesLast7Days: AdminStatsDayPoint[];
   authProviders: { telegram: number; vk: number; email: number };
   gamesByWinner: { mafia: number; town: number; draw: number };
+  system: SystemInfo;
 }
 
 export interface PublicSiteStats {
@@ -326,5 +328,6 @@ export function getAdminSiteStats(): AdminSiteStats {
       town: countGameEnds('town'),
       draw: countGameEnds('draw'),
     },
+    system: getSystemInfo(),
   };
 }

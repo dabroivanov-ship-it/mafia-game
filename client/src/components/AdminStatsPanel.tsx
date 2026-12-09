@@ -18,6 +18,22 @@ function formatShort(n: number): string {
   return formatChartInt(n);
 }
 
+function formatBytes(bytes: number): string {
+  if (bytes >= 1024 ** 3) return `${(bytes / 1024 ** 3).toFixed(1).replace(/\.0$/, '')} ГБ`;
+  if (bytes >= 1024 ** 2) return `${Math.round(bytes / 1024 ** 2)} МБ`;
+  if (bytes >= 1024) return `${Math.round(bytes / 1024)} КБ`;
+  return `${bytes} Б`;
+}
+
+function formatUptime(sec: number): string {
+  const d = Math.floor(sec / 86400);
+  const h = Math.floor((sec % 86400) / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  if (d > 0) return `${d} д ${h} ч`;
+  if (h > 0) return `${h} ч ${m} мин`;
+  return `${m} мин`;
+}
+
 export default function AdminStatsPanel() {
   const [stats, setStats] = useState<AdminSiteStats | null>(null);
   const [loading, setLoading] = useState(true);
@@ -215,6 +231,46 @@ export default function AdminStatsPanel() {
             </div>
           </dl>
         </article>
+
+        {stats.system && (
+          <article className="admin-stats-card admin-stats-card--metrics">
+            <div className="admin-stats-card-head">
+              <h5>Сервер</h5>
+              <span className="muted">
+                {stats.system.platform} · {stats.system.arch}
+              </span>
+            </div>
+            <dl className="admin-stats-metrics">
+              <div>
+                <dt>CPU (1 / 5 / 15 мин)</dt>
+                <dd>{stats.system.loadAvg.map((v) => v.toFixed(2)).join(' / ')}</dd>
+              </div>
+              <div>
+                <dt>Память</dt>
+                <dd>
+                  {formatBytes(stats.system.memUsed)} / {formatBytes(stats.system.memTotal)} ·{' '}
+                  {stats.system.memUsedPercent}%
+                </dd>
+              </div>
+              <div>
+                <dt>Процесс Node (RSS)</dt>
+                <dd>{formatBytes(stats.system.rss)}</dd>
+              </div>
+              <div>
+                <dt>Аптайм</dt>
+                <dd>{formatUptime(stats.system.uptimeSec)}</dd>
+              </div>
+              <div>
+                <dt>Ядер</dt>
+                <dd>{stats.system.cpus}</dd>
+              </div>
+              <div>
+                <dt>Node.js</dt>
+                <dd>{stats.system.nodeVersion}</dd>
+              </div>
+            </dl>
+          </article>
+        )}
 
         <article className="admin-stats-card admin-stats-card--wide">
           <div className="admin-stats-card-head">
