@@ -3,7 +3,7 @@ import SiteLogo from './SiteLogo';
 import MenuIcon from './MenuIcon';
 import { DEFAULT_SITE_BRANDING } from '../siteBranding';
 
-export type MenuView = 'lobby' | 'news' | 'clans' | 'cabinet' | 'info' | 'admin';
+export type MenuView = 'lobby' | 'news' | 'streets' | 'clans' | 'cabinet' | 'info' | 'admin';
 
 interface MenuItem {
   id: Exclude<MenuView, 'admin'>;
@@ -17,6 +17,7 @@ interface MenuItem {
 const ITEMS: MenuItem[] = [
   { id: 'lobby', label: 'Комнаты', mobileBottom: true },
   { id: 'news', label: 'Новости', mobileBottom: true },
+  { id: 'streets', label: 'Улицы мафии', mobileLabel: 'Улицы', mobileBottom: true },
   { id: 'clans', label: 'Кланы', desktopOnly: true },
   { id: 'cabinet', label: 'Кабинет', mobileLabel: 'Кабинет', mobileBottom: true, mobileOnly: true },
   { id: 'info', label: 'Информация', mobileLabel: 'Инфо', mobileBottom: true },

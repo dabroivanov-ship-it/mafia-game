@@ -8,6 +8,7 @@ import PageLoader from './components/PageLoader';
 import { infoSectionFromPath, isPublicInfoPath, pathForInfoSection, INFO_PATHS } from './infoRouting';
 import { isPublicBlogPath } from './blogRouting';
 import { isPublicOnlinePath } from './onlineRouting';
+import { isStreetsPath } from './streetsRouting';
 import {
   isPublicProfilePath,
   profileStatsPath,
@@ -44,6 +45,7 @@ const OnlineUsers = lazy(() => import('./components/OnlineUsers'));
 const News = lazy(() => import('./components/News'));
 const Info = lazy(() => import('./components/Info'));
 const BlogPage = lazy(() => import('./components/BlogPage'));
+const StreetsCatalog = lazy(() => import('./components/StreetsCatalog'));
 const AdminPanel = lazy(() => import('./components/AdminPanel'));
 const Room = lazy(() => import('./components/Room'));
 const RoomMembersPage = lazy(() => import('./components/RoomMembersPage'));
@@ -74,6 +76,7 @@ function presenceSection(
   if (profileStatsUserId != null) return 'profile';
   if (inVisibleRoom || view === 'room') return 'room';
   if (view === 'news') return 'news';
+  if (view === 'streets') return 'streets';
   if (view === 'clans') return 'clans';
   if (view === 'cabinet') return 'cabinet';
   if (view === 'info') return 'info';
@@ -243,6 +246,8 @@ export default function App() {
     if (!user) return;
     if (isPublicInfoPath(window.location.pathname)) {
       setView('info');
+    } else if (isStreetsPath(window.location.pathname)) {
+      setView('streets');
     } else if (isPublicBlogPath(window.location.pathname)) {
       setView('blog');
     }
@@ -251,7 +256,7 @@ export default function App() {
   }, [user]);
 
   useEffect(() => {
-    if (!user || view === 'info' || view === 'room' || view === 'blog') return;
+    if (!user || view === 'info' || view === 'room' || view === 'blog' || view === 'streets') return;
     if (view === 'lobby') {
       updatePageMeta(DEFAULT_PAGE_META);
     } else if (view === 'news') {
@@ -276,6 +281,9 @@ export default function App() {
       }
       if (isPublicInfoPath(path)) {
         setView('info');
+        setProfileStatsUserId(null);
+      } else if (isStreetsPath(path)) {
+        setView('streets');
         setProfileStatsUserId(null);
       } else if (isPublicBlogPath(path)) {
         setView('blog');
@@ -969,6 +977,16 @@ export default function App() {
     );
   }
 
+  if ((!user || !token) && isStreetsPath(window.location.pathname)) {
+    return (
+      <GuestLayout branding={siteBranding}>
+        <ViewSuspense label="Загружаем дела…">
+          <StreetsCatalog onBack={() => (window.location.href = '/')} />
+        </ViewSuspense>
+      </GuestLayout>
+    );
+  }
+
   if ((!user || !token) && isPublicBlogPath(window.location.pathname)) {
     return (
       <GuestLayout branding={siteBranding}>
@@ -1230,6 +1248,11 @@ export default function App() {
             />
           </ViewSuspense>
         )}
+        {view === 'streets' && (
+          <ViewSuspense label="Улицы мафии…">
+            <StreetsCatalog />
+          </ViewSuspense>
+        )}
         {view === 'blog' && (
           <ViewSuspense label="Блог…">
             <BlogPage
@@ -1290,6 +1313,9 @@ export default function App() {
           }
           if (v === 'info') {
             window.history.pushState(null, '', pathForInfoSection('hub'));
+          }
+          if (v === 'streets') {
+            window.history.pushState(null, '', '/streets');
           }
           if (v === 'news') {
             window.history.pushState(null, '', '/news');

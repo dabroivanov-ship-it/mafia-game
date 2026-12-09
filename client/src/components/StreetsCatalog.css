@@ -1,0 +1,67 @@
+.streets-page {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.streets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.streets-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  box-shadow: var(--shadow);
+}
+
+.streets-card__kicker {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.streets-card__title {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.streets-card__subtitle {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.streets-card__desc {
+  margin: 0;
+  flex: 1;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.streets-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.streets-card__meta span {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.streets-card .btn {
+  align-self: flex-start;
+}

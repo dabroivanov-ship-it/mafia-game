@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-export type MenuIconId = 'lobby' | 'news' | 'clans' | 'cabinet' | 'info' | 'admin' | 'logout';
+export type MenuIconId = 'lobby' | 'news' | 'streets' | 'clans' | 'cabinet' | 'info' | 'admin' | 'logout';
 
 const strokeProps = {
   fill: 'none',
@@ -63,6 +63,13 @@ export default function MenuIcon({ id }: { id: MenuIconId }) {
           <circle {...strokeProps} cx="12" cy="12" r="10" />
           <path {...strokeProps} d="M12 16v-4" />
           <path {...strokeProps} d="M12 8h.01" />
+        </Icon>
+      );
+    case 'streets':
+      return (
+        <Icon>
+          <circle {...strokeProps} cx="11" cy="11" r="7" />
+          <path {...strokeProps} d="M21 21l-4.35-4.35" />
         </Icon>
       );
     case 'admin':
