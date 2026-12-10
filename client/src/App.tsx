@@ -167,8 +167,8 @@ export default function App() {
   const [streetsSettings, setStreetsSettings] = useState<StreetsSettings>({
     enabled: true,
     paidEnabled: false,
-    games: { streets: true, granit: true, krasotok: true },
-    paid: { streets: false, granit: false, krasotok: false },
+    games: { streets: true, granit: true },
+    paid: { streets: false, granit: false },
   });
 
   useEffect(() => {

@@ -9,10 +9,9 @@ import {
 const GAME_LABELS: Record<StreetsGameId, string> = {
   streets: 'Улицы мафии',
   granit: 'Гранит: мёртвый штиль',
-  krasotok: '10 красоток',
 };
 
-const GAME_IDS: StreetsGameId[] = ['streets', 'granit', 'krasotok'];
+const GAME_IDS: StreetsGameId[] = ['streets', 'granit'];
 
 export default function AdminStreetsSettings() {
   const [settings, setSettings] = useState<StreetsSettings | null>(null);

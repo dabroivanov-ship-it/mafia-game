@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import StreetsGame from './StreetsGame';
-import KrasotokGame from './KrasotokGame';
 import { STREETS_CASE, STREETS_EVIDENCE_LABELS, STREETS_SCENES } from '../content/streetsGameContent';
 import { GRANIT_CASE, GRANIT_EVIDENCE_LABELS, GRANIT_SCENES } from '../content/granitGameContent';
 import type { DetectiveGameContent } from '../content/detectiveGame';
@@ -10,9 +9,7 @@ import './StreetsCatalog.css';
 
 interface GameEntry {
   id: StreetsGameId;
-  kind: 'inline' | 'link' | 'krasotok';
-  content?: DetectiveGameContent;
-  href?: string;
+  content: DetectiveGameContent;
   kicker: string;
   title: string;
   subtitle: string;
@@ -23,7 +20,6 @@ interface GameEntry {
 const GAMES: GameEntry[] = [
   {
     id: 'streets',
-    kind: 'inline',
     content: { case: STREETS_CASE, evidenceLabels: STREETS_EVIDENCE_LABELS, scenes: STREETS_SCENES },
     kicker: 'ОДИНОЧНОЕ РАССЛЕДОВАНИЕ · 16+',
     title: 'Улицы мафии',
@@ -34,7 +30,6 @@ const GAMES: GameEntry[] = [
   },
   {
     id: 'granit',
-    kind: 'inline',
     content: { case: GRANIT_CASE, evidenceLabels: GRANIT_EVIDENCE_LABELS, scenes: GRANIT_SCENES },
     kicker: 'ОДИНОЧНОЕ РАССЛЕДОВАНИЕ · 16+',
     title: 'Гранит: мёртвый штиль',
@@ -43,23 +38,13 @@ const GAMES: GameEntry[] = [
       'Шторм сорвал антенну и сломал винт. Капитан мёртв, среди экипажа — двое предателей. Проверяйте ночью, допрашивайте днём и назовите обоих, пока не поздно.',
     meta: ['Игроки: 1', 'Время: ≈ 40 мин.', 'Браузер'],
   },
-  {
-    id: 'krasotok',
-    kind: 'krasotok',
-    kicker: 'ДЕТЕКТИВНАЯ ИГРА · 16+',
-    title: '10 красоток',
-    subtitle: 'Дело об одиннадцатой',
-    description:
-      'Десять женщин возвращаются на юбилей закрытого приёма. Одна из гостий мертва, а зеркала начинают показывать ночь, которую все старались забыть. Соберите улики, восстановите хронологию и назовите убийцу.',
-    meta: ['Игроки: 1', 'Время: 90–120 мин.', 'Браузер'],
-  },
 ];
 
 const DEFAULT_SETTINGS: StreetsSettings = {
   enabled: true,
   paidEnabled: false,
-  games: { streets: true, granit: true, krasotok: true },
-  paid: { streets: false, granit: false, krasotok: false },
+  games: { streets: true, granit: true },
+  paid: { streets: false, granit: false },
 };
 
 interface StreetsCatalogProps {
@@ -91,11 +76,7 @@ export default function StreetsCatalog({ onBack }: StreetsCatalogProps) {
             ← Все дела
           </button>
         </nav>
-        {active.kind === 'krasotok' ? (
-          <KrasotokGame />
-        ) : active.kind === 'inline' && active.content ? (
-          <StreetsGame content={active.content} />
-        ) : null}
+        <StreetsGame content={active.content} />
       </div>
     );
   }
@@ -133,19 +114,9 @@ export default function StreetsCatalog({ onBack }: StreetsCatalogProps) {
                   <span key={meta}>{meta}</span>
                 ))}
               </div>
-              {game.kind === 'link' ? (
-                <a
-                  className="btn btn-primary"
-                  href={game.href}
-                  style={{ display: 'inline-block', textDecoration: 'none' }}
-                >
-                  Открыть дело
-                </a>
-              ) : (
-                <button type="button" className="btn btn-primary" onClick={() => setActiveId(game.id)}>
-                  Открыть дело
-                </button>
-              )}
+              <button type="button" className="btn btn-primary" onClick={() => setActiveId(game.id)}>
+                Открыть дело
+              </button>
             </article>
           ))}
         </div>
