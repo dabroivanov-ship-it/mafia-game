@@ -48,7 +48,7 @@ export const MANIAC_EVIDENCE_LABELS: Record<string, string> = {
 
 export const MANIAC_SCENES: DetectiveScene[] = [
   {
-    id: 'day1',
+    id: 'intro',
     title: 'Туманный · День первый',
     paragraphs: [
       'Утро. Дождь барабанит по крышам. У вас есть один день, чтобы осмотреть два места: набережную и сторожку у шлюза.',
@@ -92,7 +92,7 @@ export const MANIAC_SCENES: DetectiveScene[] = [
         next: 'dock',
         result: '«Видела его дождевик у двери — он был сухой, хотя лило как из ведра».',
       },
-      { label: 'Вернуться', next: 'day1' },
+      { label: 'Вернуться', next: 'intro' },
     ],
   },
   {
@@ -121,7 +121,7 @@ export const MANIAC_SCENES: DetectiveScene[] = [
         next: 'shluz',
         result: '«Был у реки, да. Шлюз проверял. А дождевик мой, только я его в тот вечер не надевал».',
       },
-      { label: 'Вернуться', next: 'day1' },
+      { label: 'Вернуться', next: 'intro' },
     ],
   },
   {
