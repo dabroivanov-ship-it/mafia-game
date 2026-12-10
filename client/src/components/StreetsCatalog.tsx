@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import StreetsGame from './StreetsGame';
+import KrasotokGame from './KrasotokGame';
 import { STREETS_CASE, STREETS_EVIDENCE_LABELS, STREETS_SCENES } from '../content/streetsGameContent';
 import { GRANIT_CASE, GRANIT_EVIDENCE_LABELS, GRANIT_SCENES } from '../content/granitGameContent';
 import type { DetectiveGameContent } from '../content/detectiveGame';
@@ -9,7 +10,7 @@ import './StreetsCatalog.css';
 
 interface GameEntry {
   id: StreetsGameId;
-  kind: 'inline' | 'link';
+  kind: 'inline' | 'link' | 'krasotok';
   content?: DetectiveGameContent;
   href?: string;
   kicker: string;
@@ -44,8 +45,7 @@ const GAMES: GameEntry[] = [
   },
   {
     id: 'krasotok',
-    kind: 'link',
-    href: '/games/10krasotok/play.html',
+    kind: 'krasotok',
     kicker: 'ДЕТЕКТИВНАЯ ИГРА · 16+',
     title: '10 красоток',
     subtitle: 'Дело об одиннадцатой',
@@ -83,7 +83,7 @@ export default function StreetsCatalog({ onBack }: StreetsCatalogProps) {
   const visibleGames = GAMES.filter((game) => settings.games[game.id]);
   const active = GAMES.find((game) => game.id === activeId);
 
-  if (active && active.kind === 'inline' && active.content) {
+  if (active) {
     return (
       <div className="streets-page">
         <nav className="info-back">
@@ -91,7 +91,11 @@ export default function StreetsCatalog({ onBack }: StreetsCatalogProps) {
             ← Все дела
           </button>
         </nav>
-        <StreetsGame content={active.content} />
+        {active.kind === 'krasotok' ? (
+          <KrasotokGame />
+        ) : active.kind === 'inline' && active.content ? (
+          <StreetsGame content={active.content} />
+        ) : null}
       </div>
     );
   }
@@ -129,11 +133,7 @@ export default function StreetsCatalog({ onBack }: StreetsCatalogProps) {
                   <span key={meta}>{meta}</span>
                 ))}
               </div>
-              {game.kind === 'inline' ? (
-                <button type="button" className="btn btn-primary" onClick={() => setActiveId(game.id)}>
-                  Открыть дело
-                </button>
-              ) : (
+              {game.kind === 'link' ? (
                 <a
                   className="btn btn-primary"
                   href={game.href}
@@ -141,6 +141,10 @@ export default function StreetsCatalog({ onBack }: StreetsCatalogProps) {
                 >
                   Открыть дело
                 </a>
+              ) : (
+                <button type="button" className="btn btn-primary" onClick={() => setActiveId(game.id)}>
+                  Открыть дело
+                </button>
               )}
             </article>
           ))}
