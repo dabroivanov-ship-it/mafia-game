@@ -32,8 +32,8 @@ const DEFAULTS: StreetsSettings = {
 };
 
 function normalize(input: Partial<StreetsSettings> | null | undefined): StreetsSettings {
-  const games = input?.games ?? {};
-  const paid = input?.paid ?? {};
+  const games: Partial<Record<StreetsGameId, boolean>> = input?.games ?? {};
+  const paid: Partial<Record<StreetsGameId, boolean>> = input?.paid ?? {};
   return {
     enabled: input?.enabled !== false,
     paidEnabled: Boolean(input?.paidEnabled),
