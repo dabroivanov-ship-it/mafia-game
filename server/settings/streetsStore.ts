@@ -9,9 +9,9 @@ db.exec(`
 
 const STREETS_SETTINGS_KEY = 'streets_settings';
 
-export type StreetsGameId = 'streets' | 'granit' | 'maniac';
+export type StreetsGameId = 'streets' | 'granit' | 'maniac' | 'catani';
 
-export const STREETS_GAME_IDS: StreetsGameId[] = ['streets', 'granit', 'maniac'];
+export const STREETS_GAME_IDS: StreetsGameId[] = ['streets', 'granit', 'maniac', 'catani'];
 
 export interface StreetsSettings {
   /** Доступ к разделу «Улицы мафии». */
@@ -27,8 +27,8 @@ export interface StreetsSettings {
 const DEFAULTS: StreetsSettings = {
   enabled: true,
   paidEnabled: false,
-  games: { streets: true, granit: true, maniac: true },
-  paid: { streets: false, granit: false, maniac: false },
+  games: { streets: true, granit: true, maniac: true, catani: true },
+  paid: { streets: false, granit: false, maniac: false, catani: false },
 };
 
 function normalize(input: Partial<StreetsSettings> | null | undefined): StreetsSettings {
@@ -41,11 +41,13 @@ function normalize(input: Partial<StreetsSettings> | null | undefined): StreetsS
       streets: games.streets !== false,
       granit: games.granit !== false,
       maniac: games.maniac !== false,
+      catani: games.catani !== false,
     },
     paid: {
       streets: Boolean(paid.streets),
       granit: Boolean(paid.granit),
       maniac: Boolean(paid.maniac),
+      catani: Boolean(paid.catani),
     },
   };
 }

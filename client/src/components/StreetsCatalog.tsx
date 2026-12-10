@@ -3,6 +3,7 @@ import StreetsGame from './StreetsGame';
 import { STREETS_CASE, STREETS_EVIDENCE_LABELS, STREETS_SCENES } from '../content/streetsGameContent';
 import { GRANIT_CASE, GRANIT_EVIDENCE_LABELS, GRANIT_SCENES } from '../content/granitGameContent';
 import { MANIAC_CASE, MANIAC_EVIDENCE_LABELS, MANIAC_SCENES } from '../content/maniacGameContent';
+import { CATANI_CASE, CATANI_EVIDENCE_LABELS, CATANI_SCENES } from '../content/cataniGameContent';
 import type { DetectiveGameContent } from '../content/detectiveGame';
 import { fetchStreetsSettings, type StreetsSettings, type StreetsGameId } from '../api';
 import { updatePageMeta } from '../seo';
@@ -49,13 +50,23 @@ const GAMES: GameEntry[] = [
       'Северный городок в сезон дождей. Все носят жёлтые дождевики, а у реки находят всё новые тела. Один явный подозреваемый — и скрытый слой улик, который ведёт к настоящему убийце.',
     meta: ['Игроки: 1', 'Время: ≈ 45 мин.', 'Браузер'],
   },
+  {
+    id: 'catani',
+    content: { case: CATANI_CASE, evidenceLabels: CATANI_EVIDENCE_LABELS, scenes: CATANI_SCENES },
+    kicker: 'КЛАССИЧЕСКИЙ ДЕТЕКТИВ · 16+',
+    title: 'Дело комиссара Катани',
+    subtitle: 'Счётчик и чёрная книга',
+    description:
+      'Приморский городок, 1954 год. У пакгауза убит бухгалтер мафиозной семьи. Допросы, метод наблюдения и реконструкция ночи — найдите настоящего убийцу среди шести подозреваемых.',
+    meta: ['Игроки: 1', 'Время: ≈ 45 мин.', 'Браузер'],
+  },
 ];
 
 const DEFAULT_SETTINGS: StreetsSettings = {
   enabled: true,
   paidEnabled: false,
-  games: { streets: true, granit: true, maniac: true },
-  paid: { streets: false, granit: false, maniac: false },
+  games: { streets: true, granit: true, maniac: true, catani: true },
+  paid: { streets: false, granit: false, maniac: false, catani: false },
 };
 
 interface StreetsCatalogProps {
