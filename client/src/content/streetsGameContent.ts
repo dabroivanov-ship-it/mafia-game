@@ -92,13 +92,13 @@ export const STREETS_SCENES: StreetsScene[] = [
       {
         label: 'Подобрать гильзу',
         gain: 'shell',
-        next: 'intro',
+        next: 'dock',
         result: 'Вы поднимаете гильзу 9 мм. На донышке — клеймо «М», каким метят патроны наёмники Вико «Крысы».',
       },
       {
         label: 'Снять часы как улику',
         gain: 'watch',
-        next: 'intro',
+        next: 'dock',
         result: 'Часы Сильвестро остановились на 02:47 — в это время его и настигли выстрелы.',
       },
       { label: 'Вернуться', next: 'intro' },
@@ -115,13 +115,13 @@ export const STREETS_SCENES: StreetsScene[] = [
       {
         label: 'Расспросить про ночь',
         gain: 'witness',
-        next: 'intro',
+        next: 'bar',
         result: 'Бармен мнётся, потом тихо говорит: под утро у стойки сидели двое и о чём-то громко спорили.',
       },
       {
         label: 'Надавить на бармена',
         gain: 'alibi',
-        next: 'intro',
+        next: 'bar',
         result: 'Под давлением он признаёт: Данте, сын казначея, ушёл из бара за двадцать минут до выстрелов.',
       },
       { label: 'Вернуться', next: 'intro' },
@@ -138,13 +138,13 @@ export const STREETS_SCENES: StreetsScene[] = [
       {
         label: 'Изучить гроссбух',
         gain: 'ledger',
-        next: 'intro',
+        next: 'office',
         result: 'В гроссбухе не хватает страницы — именно той, где Бухгалтер вёл расчёты с «Крысой».',
       },
       {
         label: 'Прочитать записку',
         gain: 'note',
-        next: 'intro',
+        next: 'office',
         result: 'На записке угроза: «Бухгалтер, не занижай долю Вико. Иначе тебя найдут у причала».',
       },
       { label: 'Вернуться', next: 'intro' },
