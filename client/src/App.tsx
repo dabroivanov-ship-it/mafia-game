@@ -24,6 +24,7 @@ import {
 } from './roomRouting';
 import { DEFAULT_PAGE_META, updatePageMeta } from './seo';
 import { clearSession, fetchMe, fetchUnreadMailCount, fetchUnreadNewsCount, fetchThemeSettings, fetchNotifications, markNotificationRead, markAllNotificationsRead, saveSession, loadStoredPlayerId, saveStoredPlayerId, clearStoredPlayerIds, telegramWebAppLogin } from './api';
+import { fetchStreetsSettings, type StreetsSettings } from './api';
 import { isLikelyTelegramWebApp, waitForTelegramWebApp } from './telegramWebApp';
 import type { LobbyRoom, RoomState, User, ThemeId, LobbyUpdate, SiteBranding, UserNotification, LobbyAnnouncement } from './types';
 import { applyTheme, resolveTheme, DEFAULT_THEME } from './themes';
@@ -163,6 +164,12 @@ export default function App() {
     enabled: false,
     text: '',
   });
+  const [streetsSettings, setStreetsSettings] = useState<StreetsSettings>({
+    enabled: true,
+    paidEnabled: false,
+    games: { streets: true, granit: true, krasotok: true },
+    paid: { streets: false, granit: false, krasotok: false },
+  });
 
   useEffect(() => {
     let cancelled = false;
@@ -175,6 +182,12 @@ export default function App() {
           setSiteBranding(branding);
           cacheSiteBranding(branding);
           setLobbyAnnouncement(announcement ?? { enabled: false, text: '' });
+        })
+        .catch(() => {});
+
+      void fetchStreetsSettings()
+        .then((settings) => {
+          if (!cancelled) setStreetsSettings(settings);
         })
         .catch(() => {});
 
@@ -1296,6 +1309,7 @@ export default function App() {
       <Menu
         user={user}
         branding={siteBranding}
+        streetsEnabled={streetsSettings.enabled}
         view={view === 'room' || view === 'blog' ? 'lobby' : view}
         onNavigate={(v) => {
           if (v === 'lobby') {

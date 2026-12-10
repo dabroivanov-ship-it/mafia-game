@@ -241,6 +241,20 @@ export async function fetchSiteBranding(): Promise<SiteBranding> {
   return branding;
 }
 
+export type StreetsGameId = 'streets' | 'granit' | 'krasotok';
+
+export interface StreetsSettings {
+  enabled: boolean;
+  paidEnabled: boolean;
+  games: Record<StreetsGameId, boolean>;
+  paid: Record<StreetsGameId, boolean>;
+}
+
+export async function fetchStreetsSettings(): Promise<StreetsSettings> {
+  const { streets } = await apiRequest<{ streets: StreetsSettings }>('/api/settings/streets');
+  return streets;
+}
+
 export async function telegramOidcLogin(
   idToken: string,
   remember = true
@@ -334,6 +348,21 @@ export async function adminSetLobbyAnnouncement(payload: LobbyAnnouncement): Pro
     method: 'PUT',
     body: JSON.stringify(payload),
   });
+}
+
+export async function fetchAdminStreetsSettings(): Promise<StreetsSettings> {
+  const { settings } = await apiRequest<{ settings: StreetsSettings }>('/api/admin/streets-settings');
+  return settings;
+}
+
+export async function updateAdminStreetsSettings(
+  payload: Partial<StreetsSettings>
+): Promise<StreetsSettings> {
+  const { settings } = await apiRequest<{ settings: StreetsSettings }>('/api/admin/streets-settings', {
+    method: 'PUT',
+    body: JSON.stringify(payload),
+  });
+  return settings;
 }
 
 export async function adminSetTelegramSettings(payload: {

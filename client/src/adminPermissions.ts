@@ -22,7 +22,8 @@ export type AdminPermission =
   | 'manage_telegram'
   | 'manage_metrika'
   | 'manage_deepseek'
-  | 'manage_backups';
+  | 'manage_backups'
+  | 'manage_streets';
 
 export function hasAdminPermission(
   permissions: AdminPermission[],
@@ -54,6 +55,7 @@ export const SYSTEM_VIEW_PERMISSIONS: Record<string, AdminPermission> = {
   metrika: 'manage_metrika',
   deepseek: 'manage_deepseek',
   phrases: 'manage_phrases',
+  streets: 'manage_streets',
   'game-rooms': 'view_rooms',
   'chat-rooms': 'view_rooms',
 };

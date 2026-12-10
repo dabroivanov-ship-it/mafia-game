@@ -3,11 +3,12 @@ import StreetsGame from './StreetsGame';
 import { STREETS_CASE, STREETS_EVIDENCE_LABELS, STREETS_SCENES } from '../content/streetsGameContent';
 import { GRANIT_CASE, GRANIT_EVIDENCE_LABELS, GRANIT_SCENES } from '../content/granitGameContent';
 import type { DetectiveGameContent } from '../content/detectiveGame';
+import { fetchStreetsSettings, type StreetsSettings, type StreetsGameId } from '../api';
 import { updatePageMeta } from '../seo';
 import './StreetsCatalog.css';
 
 interface GameEntry {
-  id: string;
+  id: StreetsGameId;
   kind: 'inline' | 'link';
   content?: DetectiveGameContent;
   href?: string;
@@ -42,7 +43,7 @@ const GAMES: GameEntry[] = [
     meta: ['Игроки: 1', 'Время: ≈ 40 мин.', 'Браузер'],
   },
   {
-    id: '10krasotok',
+    id: 'krasotok',
     kind: 'link',
     href: '/games/10krasotok/play.html',
     kicker: 'ДЕТЕКТИВНАЯ ИГРА · 16+',
@@ -54,12 +55,20 @@ const GAMES: GameEntry[] = [
   },
 ];
 
+const DEFAULT_SETTINGS: StreetsSettings = {
+  enabled: true,
+  paidEnabled: false,
+  games: { streets: true, granit: true, krasotok: true },
+  paid: { streets: false, granit: false, krasotok: false },
+};
+
 interface StreetsCatalogProps {
   onBack?: () => void;
 }
 
 export default function StreetsCatalog({ onBack }: StreetsCatalogProps) {
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [settings, setSettings] = useState<StreetsSettings>(DEFAULT_SETTINGS);
 
   useEffect(() => {
     updatePageMeta({
@@ -68,8 +77,10 @@ export default function StreetsCatalog({ onBack }: StreetsCatalogProps) {
         'Одиночные текстовые детективы: расследуйте убийство казначея или саботаж на дрейфующем судне.',
       path: '/streets',
     });
+    void fetchStreetsSettings().then(setSettings).catch(() => {});
   }, []);
 
+  const visibleGames = GAMES.filter((game) => settings.games[game.id]);
   const active = GAMES.find((game) => game.id === activeId);
 
   if (active && active.kind === 'inline' && active.content) {
@@ -100,34 +111,41 @@ export default function StreetsCatalog({ onBack }: StreetsCatalogProps) {
         <p className="muted">Расследуйте самостоятельно или соберите компанию.</p>
       </header>
 
-      <div className="streets-grid">
-        {GAMES.map((game) => (
-          <article key={game.id} className="streets-card">
-            <div className="streets-card__kicker">{game.kicker}</div>
-            <h2 className="streets-card__title">{game.title}</h2>
-            <p className="streets-card__subtitle">{game.subtitle}</p>
-            <p className="streets-card__desc">{game.description}</p>
-            <div className="streets-card__meta">
-              {game.meta.map((meta) => (
-                <span key={meta}>{meta}</span>
-              ))}
-            </div>
-            {game.kind === 'inline' ? (
-              <button type="button" className="btn btn-primary" onClick={() => setActiveId(game.id)}>
-                Открыть дело
-              </button>
-            ) : (
-              <a
-                className="btn btn-primary"
-                href={game.href}
-                style={{ display: 'inline-block', textDecoration: 'none' }}
-              >
-                Открыть дело
-              </a>
-            )}
-          </article>
-        ))}
-      </div>
+      {!settings.enabled ? (
+        <p className="muted">Раздел временно отключён.</p>
+      ) : (
+        <div className="streets-grid">
+          {visibleGames.map((game) => (
+            <article key={game.id} className="streets-card">
+              <div className="streets-card__kicker">{game.kicker}</div>
+              {settings.paidEnabled && settings.paid[game.id] && (
+                <span className="streets-card__paid">Платная</span>
+              )}
+              <h2 className="streets-card__title">{game.title}</h2>
+              <p className="streets-card__subtitle">{game.subtitle}</p>
+              <p className="streets-card__desc">{game.description}</p>
+              <div className="streets-card__meta">
+                {game.meta.map((meta) => (
+                  <span key={meta}>{meta}</span>
+                ))}
+              </div>
+              {game.kind === 'inline' ? (
+                <button type="button" className="btn btn-primary" onClick={() => setActiveId(game.id)}>
+                  Открыть дело
+                </button>
+              ) : (
+                <a
+                  className="btn btn-primary"
+                  href={game.href}
+                  style={{ display: 'inline-block', textDecoration: 'none' }}
+                >
+                  Открыть дело
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

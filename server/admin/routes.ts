@@ -44,6 +44,7 @@ import { adminSetReputation, getReputation } from '../social/store.js';
 import { listBotPhrasesForAdmin, updateBotPhrasesFromAdmin } from '../game/botPhrases.js';
 import { getAdminSiteStats } from '../stats/siteStats.js';
 import { countOpenSupportTickets } from '../support/store.js';
+import { getStreetsSettings, setStreetsSettings } from '../settings/streetsStore.js';
 import {
   listBackups,
   createBackup,
@@ -154,6 +155,14 @@ export function createAdminRouter(handlers: AdminRouterHandlers) {
 
   router.get('/stats', requireAdminPermission('view_stats'), (_req, res) => {
     res.json(getAdminSiteStats());
+  });
+
+  router.get('/streets-settings', requireAdminPermission('manage_streets'), (_req, res) => {
+    res.json({ settings: getStreetsSettings() });
+  });
+
+  router.put('/streets-settings', requireAdminPermission('manage_streets'), (req, res) => {
+    res.json({ settings: setStreetsSettings(req.body ?? {}) });
   });
 
   router.get('/rooms/:roomId/history', requireAdminPermission('view_rooms'), (req, res) => {

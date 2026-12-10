@@ -12,6 +12,7 @@ import {
   completeOauthLogin,
   fetchOnlineCount,
   fetchSiteStats,
+  fetchStreetsSettings,
 } from '../api';
 import type { User, PublicSiteStats } from '../types';
 import { USER_GENDER_LABELS } from '../gender';
@@ -51,6 +52,7 @@ export default function Auth({ onSuccess, branding = DEFAULT_SITE_BRANDING }: Au
   const [vkUsername, setVkUsername] = useState('');
   const [onlineCount, setOnlineCount] = useState(0);
   const [siteStats, setSiteStats] = useState<PublicSiteStats | null>(null);
+  const [streetsEnabled, setStreetsEnabled] = useState(true);
 
   const [loginForm, setLoginForm] = useState({ login: '', password: '' });
   const [regForm, setRegForm] = useState({
@@ -64,6 +66,12 @@ export default function Auth({ onSuccess, branding = DEFAULT_SITE_BRANDING }: Au
 
   useEffect(() => {
     updatePageMeta(DEFAULT_PAGE_META);
+  }, []);
+
+  useEffect(() => {
+    void fetchStreetsSettings()
+      .then((settings) => setStreetsEnabled(settings.enabled))
+      .catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -600,14 +608,16 @@ export default function Auth({ onSuccess, branding = DEFAULT_SITE_BRANDING }: Au
 
       </div>
 
-      <div className="auth-streets">
-        <a href="/streets" className="auth-streets-link">
-          <span className="auth-streets-title">Улицы мафии</span>
-          <span className="auth-streets-subtitle">
-            Одиночные детективы — играйте прямо в браузере, без регистрации
-          </span>
-        </a>
-      </div>
+      {streetsEnabled && (
+        <div className="auth-streets">
+          <a href="/streets" className="auth-streets-link">
+            <span className="auth-streets-title">Улицы мафии</span>
+            <span className="auth-streets-subtitle">
+              Одиночные детективы — играйте прямо в браузере, без регистрации
+            </span>
+          </a>
+        </div>
+      )}
 
       <footer className="auth-online-footer">
         {siteStats ? (

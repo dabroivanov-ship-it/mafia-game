@@ -16,6 +16,7 @@ import {
   setYandexMetrikaId,
   isValidYandexMetrikaId,
 } from './store.js';
+import { getStreetsSettings } from './streetsStore.js';
 import { isValidThemeId, listThemesPublic } from './themes.js';
 import { isValidWebAppUrl } from '../security/validate.js';
 import { siteLogoPublicPath, siteLogoUpload } from '../upload/siteLogo.js';
@@ -34,6 +35,10 @@ router.get('/theme', (_req, res) => {
     branding: getSiteBranding(),
     lobbyAnnouncement: getLobbyAnnouncement(),
   });
+});
+
+router.get('/streets', (_req, res) => {
+  res.json({ streets: getStreetsSettings() });
 });
 
 router.put('/theme', authMiddleware, adminMiddleware, (req, res) => {

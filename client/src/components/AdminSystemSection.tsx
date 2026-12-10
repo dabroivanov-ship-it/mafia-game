@@ -6,6 +6,7 @@ import AdminStatsPanel from './AdminStatsPanel';
 import AdminSupportPanel from './AdminSupportPanel';
 import AdminBackupPanel from './AdminBackupPanel';
 import AdminLobbyAnnouncementEditor from './AdminLobbyAnnouncementEditor';
+import AdminStreetsSettings from './AdminStreetsSettings';
 import AdminCategoryIcon from './AdminCategoryIcon';
 import type { ThemeId, SiteBranding, LobbyAnnouncement } from '../types';
 import { canOpenSystemView, hasAdminPermission, type AdminPermission } from '../adminPermissions';
@@ -28,7 +29,8 @@ export type SystemView =
   | 'deepseek'
   | 'theme'
   | 'phrases'
-  | 'backup';
+  | 'backup'
+  | 'streets';
 
 type CategoryId = 'users' | 'system' | 'game-settings';
 type CategoryTone = 'orange' | 'teal' | 'gold';
@@ -124,6 +126,7 @@ const SYSTEM_CATEGORIES: {
     tone: 'gold',
     title: 'Настройки игры',
     links: [
+      { view: 'streets', label: 'Улицы мафии' },
       { view: 'phrases', label: 'Фразы ведущего' },
       { view: 'game-rooms', label: 'Комнаты мафии' },
       { view: 'chat-rooms', label: 'Комнаты чата' },
@@ -151,6 +154,7 @@ const VIEW_TITLES: Record<Exclude<SystemView, 'hub'>, string> = {
   theme: 'Тема сайта',
   phrases: 'Фразы ведущего',
   backup: 'Резервные копии',
+  streets: 'Улицы мафии',
 };
 
 export default function AdminSystemSection({
@@ -269,6 +273,11 @@ export default function AdminSystemSection({
         {view === 'announcement' && (
           <div className="admin-system-detail-panel admin-system-wide">
             <AdminLobbyAnnouncementEditor onAnnouncementChange={onAnnouncementChange} />
+          </div>
+        )}
+        {view === 'streets' && (
+          <div className="admin-system-detail-panel admin-system-wide">
+            <AdminStreetsSettings />
           </div>
         )}
         {view === 'violations' && (

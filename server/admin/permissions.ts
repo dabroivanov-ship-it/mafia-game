@@ -23,7 +23,8 @@ export type AdminPermission =
   | 'manage_telegram'
   | 'manage_metrika'
   | 'manage_deepseek'
-  | 'manage_backups';
+  | 'manage_backups'
+  | 'manage_streets';
 
 const WATCHER_PERMISSIONS: AdminPermission[] = [
   'view_users',
@@ -57,6 +58,7 @@ const ADMIN_PERMISSIONS: AdminPermission[] = [
   'manage_metrika',
   'manage_deepseek',
   'manage_backups',
+  'manage_streets',
 ];
 
 export function getAdminPermissions(user: User | null | undefined): AdminPermission[] {

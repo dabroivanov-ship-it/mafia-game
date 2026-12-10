@@ -29,6 +29,7 @@ interface MenuProps {
   view: MenuView;
   onNavigate: (view: MenuView) => void;
   unreadNewsCount?: number;
+  streetsEnabled?: boolean;
 }
 
 export default function Menu({
@@ -37,12 +38,13 @@ export default function Menu({
   view,
   onNavigate,
   unreadNewsCount = 0,
+  streetsEnabled = true,
 }: MenuProps) {
   return (
     <nav className="main-menu" aria-label="Главное меню">
       <SiteLogo branding={branding} className="menu-logo" />
       <div className="menu-items">
-        {ITEMS.map((item) => (
+        {ITEMS.filter((item) => item.id !== 'streets' || streetsEnabled).map((item) => (
           <button
             key={item.id}
             type="button"

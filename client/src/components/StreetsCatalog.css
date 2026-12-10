@@ -29,6 +29,17 @@
   color: var(--accent);
 }
 
+.streets-card__paid {
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--warning) 22%, transparent);
+  color: var(--warning);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
 .streets-card__title {
   margin: 0;
   font-size: 1.35rem;
