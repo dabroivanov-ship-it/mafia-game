@@ -6,15 +6,22 @@
     </linearGradient>
   </defs>
   <rect width="800" height="400" fill="url(#g)"/>
-  <rect y="250" width="800" height="150" fill="#050810"/>
-  <g stroke="#9aa7b8" stroke-opacity="0.18" stroke-width="3">
-    <line x1="40" y1="250" x2="360" y2="250"/>
-    <line x1="440" y1="250" x2="760" y2="250"/>
-    <line x1="40" y1="250" x2="40" y2="180"/>
-    <line x1="180" y1="250" x2="180" y2="180"/>
-    <line x1="320" y1="250" x2="320" y2="180"/>
+  <rect y="210" width="800" height="190" fill="#050810"/>
+  <g stroke="#9aa7b8" stroke-opacity="0.12" stroke-width="1.5">
+    <line x1="0" y1="245" x2="800" y2="245"/>
+    <line x1="0" y1="300" x2="800" y2="300"/>
+    <line x1="0" y1="360" x2="800" y2="360"/>
   </g>
-  <g fill="#9aa7b8" opacity="0.08">
-    <ellipse cx="600" cy="180" rx="300" ry="50"/>
+  <g fill="#0f1a27" stroke="#20344a" stroke-width="1">
+    <polygon points="395,210 465,210 505,150 355,150"/>
+    <polygon points="355,150 505,150 535,110 325,110"/>
+    <polygon points="325,110 535,110 555,78 305,78"/>
   </g>
+  <g stroke="#20344a" stroke-width="1">
+    <line x1="395" y1="210" x2="465" y2="210"/>
+    <line x1="355" y1="150" x2="505" y2="150"/>
+    <line x1="325" y1="110" x2="535" y2="110"/>
+  </g>
+  <g fill="#9aa7b8" opacity="0.08"><ellipse cx="620" cy="180" rx="280" ry="50"/></g>
+  <g fill="#d9a441" opacity="0.5"><circle cx="430" cy="210" r="3"/></g>
 </svg>
