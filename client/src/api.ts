@@ -241,7 +241,7 @@ export async function fetchSiteBranding(): Promise<SiteBranding> {
   return branding;
 }
 
-export type StreetsGameId = 'streets' | 'granit';
+export type StreetsGameId = 'streets' | 'granit' | 'maniac';
 
 export interface StreetsSettings {
   enabled: boolean;

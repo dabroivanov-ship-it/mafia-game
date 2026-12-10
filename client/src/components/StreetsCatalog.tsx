@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import StreetsGame from './StreetsGame';
 import { STREETS_CASE, STREETS_EVIDENCE_LABELS, STREETS_SCENES } from '../content/streetsGameContent';
 import { GRANIT_CASE, GRANIT_EVIDENCE_LABELS, GRANIT_SCENES } from '../content/granitGameContent';
+import { MANIAC_CASE, MANIAC_EVIDENCE_LABELS, MANIAC_SCENES } from '../content/maniacGameContent';
 import type { DetectiveGameContent } from '../content/detectiveGame';
 import { fetchStreetsSettings, type StreetsSettings, type StreetsGameId } from '../api';
 import { updatePageMeta } from '../seo';
@@ -38,13 +39,23 @@ const GAMES: GameEntry[] = [
       'Шторм сорвал антенну и сломал винт. Капитан мёртв, среди экипажа — двое предателей. Проверяйте ночью, допрашивайте днём и назовите обоих, пока не поздно.',
     meta: ['Игроки: 1', 'Время: ≈ 40 мин.', 'Браузер'],
   },
+  {
+    id: 'maniac',
+    content: { case: MANIAC_CASE, evidenceLabels: MANIAC_EVIDENCE_LABELS, scenes: MANIAC_SCENES },
+    kicker: 'ТЕКСТОВЫЙ ТРИЛЛЕР · 16+',
+    title: 'Маньяк',
+    subtitle: 'Второй дождь, вторая жертва',
+    description:
+      'Северный городок в сезон дождей. Все носят жёлтые дождевики, а у реки находят всё новые тела. Один явный подозреваемый — и скрытый слой улик, который ведёт к настоящему убийце.',
+    meta: ['Игроки: 1', 'Время: ≈ 45 мин.', 'Браузер'],
+  },
 ];
 
 const DEFAULT_SETTINGS: StreetsSettings = {
   enabled: true,
   paidEnabled: false,
-  games: { streets: true, granit: true },
-  paid: { streets: false, granit: false },
+  games: { streets: true, granit: true, maniac: true },
+  paid: { streets: false, granit: false, maniac: false },
 };
 
 interface StreetsCatalogProps {
