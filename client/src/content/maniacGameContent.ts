@@ -101,7 +101,6 @@ export const MANIAC_SCENES: DetectiveScene[] = [
   {
     id: 'shluz',
     title: 'Сторожка у шлюза',
-    image: '/games/maniac/assets/images/shed.svg',
     paragraphs: [
       'В тесной сторожке пахнет соляркой и мокрой шерстью. На крючке — жёлтый дождевик с тёмными пятнами.',
       'Хозяин, Андрей Речной, хмуро смотрит на вас из угла.',
@@ -232,9 +231,10 @@ export const MANIAC_SCENES: DetectiveScene[] = [
       'Все смотрят на Речного. Но что-то не сходится.',
     ],
     choices: [
-      { label: 'Обвинить Андрея Речного', next: 'end_a' },
+      { label: 'Обвинить Андрея Речного', minClues: 4, next: 'end_a' },
       {
         label: 'Обвинить Михаила Топоркова',
+        minClues: 4,
         next: 'end_b',
       },
       { label: 'Сомневаться — вернуться к уликам', next: 'day2' },

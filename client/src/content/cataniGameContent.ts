@@ -174,13 +174,15 @@ export const CATANI_SCENES: DetectiveScene[] = [
     choices: [
       {
         label: 'Обвинить дона Чезаре — верная реконструкция',
+        minClues: 4,
         next: 'end_true',
       },
       {
         label: 'Обвинить дона, но утаить правду о Риццо',
+        minClues: 4,
         next: 'end_bitter',
       },
-      { label: 'Обвинить Марио Ферри', next: 'end_wrong' },
+      { label: 'Обвинить Марио Ферри', minClues: 4, next: 'end_wrong' },
       { label: 'Сомневаться — вернуться', next: 'day2' },
     ],
   },

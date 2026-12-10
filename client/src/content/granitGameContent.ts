@@ -359,9 +359,9 @@ export const GRANIT_SCENES: DetectiveScene[] = [
       'Собранные улики и ночные проверки либо подтвердят версию, либо развалят дело.',
     ],
     choices: [
-      { label: 'Обвинить Панина и Ахметову', next: 'end_good' },
-      { label: 'Обвинить одного Панина', next: 'end_partial' },
-      { label: 'Обвинить Морозову', next: 'end_bad' },
+      { label: 'Обвинить Панина и Ахметову', minClues: 4, next: 'end_good' },
+      { label: 'Обвинить одного Панина', minClues: 4, next: 'end_partial' },
+      { label: 'Обвинить Морозову', minClues: 4, next: 'end_bad' },
       { label: 'Пока не голосовать — вернуться', next: 'day3' },
     ],
   },

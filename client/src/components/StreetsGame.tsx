@@ -192,7 +192,8 @@ export default function StreetsGame({ content }: StreetsGameProps) {
             <div className="streets-choices">
               {scene.choices.map((choice) => {
                 const unmet = (choice.requires ?? []).filter((id) => !evidence.includes(id));
-                const locked = unmet.length > 0;
+                const minUnmet = choice.minClues != null && evidence.length < choice.minClues;
+                const locked = unmet.length > 0 || minUnmet;
                 return (
                   <button
                     key={choice.label}

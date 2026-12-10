@@ -7,6 +7,8 @@ export interface DetectiveChoice {
   gain?: string;
   /** Улики, без которых выбор недоступен. */
   requires?: string[];
+  /** Минимальное число собранных улик, чтобы выбор стал доступен. */
+  minClues?: number;
   /** Текст результата действия (показывается перед переходом). */
   result?: string;
 }

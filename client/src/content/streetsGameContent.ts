@@ -160,10 +160,11 @@ export const STREETS_SCENES: StreetsScene[] = [
     choices: [
       {
         label: 'Вико «Крыса» — конкурент семьи',
+        minClues: 3,
         next: 'end_good',
       },
-      { label: 'Данте Морено — сын казначея', next: 'end_partial' },
-      { label: 'Сальваторе Рицци — бармен', next: 'end_bad' },
+      { label: 'Данте Морено — сын казначея', minClues: 3, next: 'end_partial' },
+      { label: 'Сальваторе Рицци — бармен', minClues: 3, next: 'end_bad' },
       { label: 'Пока нечего предъявлять — вернуться', next: 'intro' },
     ],
   },
