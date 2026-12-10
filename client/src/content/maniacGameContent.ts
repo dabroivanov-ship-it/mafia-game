@@ -29,6 +29,7 @@ export const MANIAC_CASE: DetectiveCaseBrief = {
     'На дверях пишут мелом: «Не открывай в жёлтом». Полиция топчется, жители боятся выходить после темноты.',
     'Вчера у мостков нашли второе тело. Вы прибыли утром, до того как город окончательно замолчит.',
   ],
+  cover: '/games/maniac/assets/images/cover.svg',
 };
 
 export const MANIAC_EVIDENCE_LABELS: Record<string, string> = {
@@ -50,6 +51,7 @@ export const MANIAC_SCENES: DetectiveScene[] = [
   {
     id: 'intro',
     title: 'Туманный · День первый',
+    image: '/games/maniac/assets/images/rain.svg',
     paragraphs: [
       'Утро. Дождь барабанит по крышам. У вас есть один день, чтобы осмотреть два места: набережную и сторожку у шлюза.',
       'Каждый пропущенный след потом не вернуть.',
@@ -63,6 +65,7 @@ export const MANIAC_SCENES: DetectiveScene[] = [
   {
     id: 'dock',
     title: 'Набережная',
+    image: '/games/maniac/assets/images/pier.svg',
     paragraphs: [
       'Мостки над тёмной водой. Лента оцепления хлопает на ветру. В грязи примята трава, на перилах — что-то жёлтое.',
       'В толпе зевак у аптеки стоит старуха Капитолина.',
@@ -98,6 +101,7 @@ export const MANIAC_SCENES: DetectiveScene[] = [
   {
     id: 'shluz',
     title: 'Сторожка у шлюза',
+    image: '/games/maniac/assets/images/shed.svg',
     paragraphs: [
       'В тесной сторожке пахнет соляркой и мокрой шерстью. На крючке — жёлтый дождевик с тёмными пятнами.',
       'Хозяин, Андрей Речной, хмуро смотрит на вас из угла.',
@@ -231,7 +235,6 @@ export const MANIAC_SCENES: DetectiveScene[] = [
       { label: 'Обвинить Андрея Речного', next: 'end_a' },
       {
         label: 'Обвинить Михаила Топоркова',
-        requires: ['e06', 'e08', 'e09'],
         next: 'end_b',
       },
       { label: 'Сомневаться — вернуться к уликам', next: 'day2' },
