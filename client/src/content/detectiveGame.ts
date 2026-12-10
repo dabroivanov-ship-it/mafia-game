@@ -17,6 +17,8 @@ export interface DetectiveScene {
   paragraphs: string[];
   choices?: DetectiveChoice[];
   verdict?: { tone: DetectiveVerdictTone; label: string };
+  /** Изображение-атмосфера вверху сцены. */
+  image?: string;
 }
 
 export interface DetectiveCaseBrief {
@@ -29,6 +31,8 @@ export interface DetectiveCaseBrief {
   awaits: string[];
   prepare: string[];
   prologue: string[];
+  /** Обложка дела на стартовом экране. */
+  cover?: string;
 }
 
 export interface DetectiveGameContent {

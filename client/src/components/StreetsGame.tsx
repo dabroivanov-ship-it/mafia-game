@@ -72,6 +72,10 @@ export default function StreetsGame({ content }: StreetsGameProps) {
         <h1 className="streets-case__title">{content.case.title}</h1>
         <p className="streets-case__subtitle">{content.case.subtitle}</p>
 
+        {content.case.cover && (
+          <img className="streets-case__cover" src={content.case.cover} alt="" />
+        )}
+
         <div className="streets-case__meta">
           <span>{content.case.formatLine}</span>
           <span>{content.case.duration}</span>
@@ -134,6 +138,8 @@ export default function StreetsGame({ content }: StreetsGameProps) {
           )}
         </div>
       </header>
+
+      {scene.image && <img className="streets-scene__image" src={scene.image} alt="" />}
 
       {journal.length > 0 && (
         <section className="streets-journal">
