@@ -23,8 +23,6 @@ const NAV = [
   ['mirrors', 'Зеркала'],
 ] as const;
 
-type View = (typeof NAV)[number][0];
-
 interface LeadItem {
   id: string;
   chapter: number;
