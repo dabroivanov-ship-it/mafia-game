@@ -4,6 +4,7 @@ import { STREETS_CASE, STREETS_EVIDENCE_LABELS, STREETS_SCENES } from '../conten
 import { GRANIT_CASE, GRANIT_EVIDENCE_LABELS, GRANIT_SCENES } from '../content/granitGameContent';
 import { MANIAC_CASE, MANIAC_EVIDENCE_LABELS, MANIAC_SCENES } from '../content/maniacGameContent';
 import { CATANI_CASE, CATANI_EVIDENCE_LABELS, CATANI_SCENES } from '../content/cataniGameContent';
+import { BLACKVIL_CASE, BLACKVIL_EVIDENCE_LABELS, BLACKVIL_SCENES } from '../content/blackvilGameContent';
 import type { DetectiveGameContent } from '../content/detectiveGame';
 import { fetchStreetsSettings, type StreetsSettings, type StreetsGameId } from '../api';
 import { updatePageMeta } from '../seo';
@@ -60,13 +61,23 @@ const GAMES: GameEntry[] = [
       'Приморский городок, 1954 год. У пакгауза убит бухгалтер мафиозной семьи. Допросы, метод наблюдения и реконструкция ночи — найдите настоящего убийцу среди шести подозреваемых.',
     meta: ['Игроки: 1', 'Время: ≈ 45 мин.', 'Браузер'],
   },
+  {
+    id: 'blackvil',
+    content: { case: BLACKVIL_CASE, evidenceLabels: BLACKVIL_EVIDENCE_LABELS, scenes: BLACKVIL_SCENES },
+    kicker: 'ТЕКСТОВЫЙ ТРИЛЛЕР · 16+',
+    title: 'Блэквил: Красная лента',
+    subtitle: 'Три смерти за три дня',
+    description:
+      'Три смерти за три дня, у всех на запястье — красная лента. Шериф твердит о самоубийствах, а в почтовом ящике — конверт с кассетой и правилами чужой игры. Три дня, чтобы назвать имя.',
+    meta: ['Игроки: 1', 'Время: ≈ 50 мин.', 'Браузер'],
+  },
 ];
 
 const DEFAULT_SETTINGS: StreetsSettings = {
   enabled: true,
   paidEnabled: false,
-  games: { streets: true, granit: true, maniac: true, catani: true },
-  paid: { streets: false, granit: false, maniac: false, catani: false },
+  games: { streets: true, granit: true, maniac: true, catani: true, blackvil: true },
+  paid: { streets: false, granit: false, maniac: false, catani: false, blackvil: false },
 };
 
 interface StreetsCatalogProps {

@@ -9,9 +9,9 @@ db.exec(`
 
 const STREETS_SETTINGS_KEY = 'streets_settings';
 
-export type StreetsGameId = 'streets' | 'granit' | 'maniac' | 'catani';
+export type StreetsGameId = 'streets' | 'granit' | 'maniac' | 'catani' | 'blackvil';
 
-export const STREETS_GAME_IDS: StreetsGameId[] = ['streets', 'granit', 'maniac', 'catani'];
+export const STREETS_GAME_IDS: StreetsGameId[] = ['streets', 'granit', 'maniac', 'catani', 'blackvil'];
 
 export interface StreetsSettings {
   /** Доступ к разделу «Улицы мафии». */
@@ -27,8 +27,8 @@ export interface StreetsSettings {
 const DEFAULTS: StreetsSettings = {
   enabled: true,
   paidEnabled: false,
-  games: { streets: true, granit: true, maniac: true, catani: true },
-  paid: { streets: false, granit: false, maniac: false, catani: false },
+  games: { streets: true, granit: true, maniac: true, catani: true, blackvil: true },
+  paid: { streets: false, granit: false, maniac: false, catani: false, blackvil: false },
 };
 
 function normalize(input: Partial<StreetsSettings> | null | undefined): StreetsSettings {
@@ -42,12 +42,14 @@ function normalize(input: Partial<StreetsSettings> | null | undefined): StreetsS
       granit: games.granit !== false,
       maniac: games.maniac !== false,
       catani: games.catani !== false,
+      blackvil: games.blackvil !== false,
     },
     paid: {
       streets: Boolean(paid.streets),
       granit: Boolean(paid.granit),
       maniac: Boolean(paid.maniac),
       catani: Boolean(paid.catani),
+      blackvil: Boolean(paid.blackvil),
     },
   };
 }

@@ -262,6 +262,10 @@ export default function AdminStatsPanel() {
               <dt>Катани</dt>
               <dd>{formatChartInt(stats.streetsPlayersByGame?.catani ?? 0)}</dd>
             </div>
+            <div>
+              <dt>Блэквил</dt>
+              <dd>{formatChartInt(stats.streetsPlayersByGame?.blackvil ?? 0)}</dd>
+            </div>
           </dl>
         </article>
 

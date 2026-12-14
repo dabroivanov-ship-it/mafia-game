@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { DetectiveChoice, DetectiveGameContent } from '../content/detectiveGame';
+import type { DetectiveChoice, DetectiveChoiceCondition, DetectiveGameContent } from '../content/detectiveGame';
 import { recordStreetsPlay } from '../api';
 import './StreetsGame.css';
 
@@ -49,18 +49,29 @@ export default function StreetsGame({ content, gameId }: StreetsGameProps) {
     setResult(null);
   };
 
+  const meetsCondition = (cond: DetectiveChoiceCondition, clues: string[]) => {
+    const missingRequired = (cond.requires ?? []).some((id) => !clues.includes(id));
+    const missingFrom =
+      cond.requiresFrom != null &&
+      cond.requiresFrom.clues.filter((id) => clues.includes(id)).length < cond.requiresFrom.min;
+    const missingMin = cond.minClues != null && clues.length < cond.minClues;
+    return !missingRequired && !missingFrom && !missingMin;
+  };
+
   const choose = (choice: DetectiveChoice) => {
     const gain = choice.gain;
     if (gain) {
       setEvidence((prev) => (prev.includes(gain) ? prev : [...prev, gain]));
     }
     setJournal((prev) => [...prev, { label: choice.label, text: choice.result ?? '' }]);
+    const target =
+      choice.nextIf?.find((branch) => meetsCondition(branch.when, evidence))?.next ?? choice.next;
     if (choice.result) {
-      setResult({ text: choice.result, next: choice.next });
+      setResult({ text: choice.result, next: target });
       return;
     }
     setResult(null);
-    setSceneId(choice.next);
+    setSceneId(target);
   };
 
   const continueFromResult = () => {
@@ -196,9 +207,7 @@ export default function StreetsGame({ content, gameId }: StreetsGameProps) {
           {scene.choices && (
             <div className="streets-choices">
               {scene.choices.map((choice) => {
-                const unmet = (choice.requires ?? []).filter((id) => !evidence.includes(id));
-                const minUnmet = choice.minClues != null && evidence.length < choice.minClues;
-                const locked = unmet.length > 0 || minUnmet;
+                const locked = !meetsCondition(choice, evidence);
                 return (
                   <button
                     key={choice.label}

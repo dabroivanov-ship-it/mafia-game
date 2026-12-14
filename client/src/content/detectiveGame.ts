@@ -1,5 +1,14 @@
 export type DetectiveVerdictTone = 'good' | 'partial' | 'bad';
 
+export interface DetectiveChoiceCondition {
+  /** Улики, без которых условие не выполнено. */
+  requires?: string[];
+  /** Минимум улик из списка, которые должны быть собраны. */
+  requiresFrom?: { clues: string[]; min: number };
+  /** Минимальное число собранных улик. */
+  minClues?: number;
+}
+
 export interface DetectiveChoice {
   label: string;
   next: string;
@@ -7,8 +16,12 @@ export interface DetectiveChoice {
   gain?: string;
   /** Улики, без которых выбор недоступен. */
   requires?: string[];
+  /** Минимум улик из списка, которые должны быть собраны. */
+  requiresFrom?: { clues: string[]; min: number };
   /** Минимальное число собранных улик, чтобы выбор стал доступен. */
   minClues?: number;
+  /** Условные переходы: первый подходящий вариант важнее поля next. */
+  nextIf?: Array<{ when: DetectiveChoiceCondition; next: string }>;
   /** Текст результата действия (показывается перед переходом). */
   result?: string;
 }

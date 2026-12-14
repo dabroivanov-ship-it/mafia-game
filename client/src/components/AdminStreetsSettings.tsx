@@ -11,9 +11,10 @@ const GAME_LABELS: Record<StreetsGameId, string> = {
   granit: 'Гранит: мёртвый штиль',
   maniac: 'Маньяк',
   catani: 'Дело комиссара Катани',
+  blackvil: 'Блэквил: Красная лента',
 };
 
-const GAME_IDS: StreetsGameId[] = ['streets', 'granit', 'maniac', 'catani'];
+const GAME_IDS: StreetsGameId[] = ['streets', 'granit', 'maniac', 'catani', 'blackvil'];
 
 export default function AdminStreetsSettings() {
   const [settings, setSettings] = useState<StreetsSettings | null>(null);

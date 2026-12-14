@@ -19,7 +19,7 @@ db.exec(`
   );
 `);
 
-export const STREETS_GAME_IDS = ['streets', 'granit', 'maniac', 'catani'] as const;
+export const STREETS_GAME_IDS = ['streets', 'granit', 'maniac', 'catani', 'blackvil'] as const;
 
 export function recordStreetsPlay(gameId: string, playerKey: string): void {
   const id = gameId.trim();
