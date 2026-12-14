@@ -255,6 +255,28 @@ export async function fetchStreetsSettings(): Promise<StreetsSettings> {
   return streets;
 }
 
+const VISITOR_ID_KEY = 'mafia_visitor_id';
+
+function getOrCreateVisitorId(): string {
+  let id = localStorage.getItem(VISITOR_ID_KEY);
+  if (!id) {
+    const rnd =
+      typeof crypto !== 'undefined' && 'randomUUID' in crypto
+        ? crypto.randomUUID()
+        : `${Math.random().toString(36).slice(2)}${Date.now().toString(36)}`;
+    id = rnd.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+    localStorage.setItem(VISITOR_ID_KEY, id);
+  }
+  return id;
+}
+
+export async function recordStreetsPlay(gameId: string): Promise<void> {
+  await apiRequest('/api/settings/streets/play', {
+    method: 'POST',
+    body: JSON.stringify({ gameId, visitorId: getOrCreateVisitorId() }),
+  });
+}
+
 export async function telegramOidcLogin(
   idToken: string,
   remember = true
@@ -934,6 +956,9 @@ export interface AdminSiteStats {
   seriesLast7Days: AdminStatsDayPoint[];
   authProviders: { telegram: number; vk: number; email: number };
   gamesByWinner: { mafia: number; town: number; draw: number };
+  streetsPlayersTotal?: number;
+  streetsPlaysTotal?: number;
+  streetsPlayersByGame?: Record<string, number>;
   system?: AdminSystemInfo;
 }
 

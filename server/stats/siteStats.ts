@@ -9,7 +9,28 @@ db.exec(`
     key TEXT PRIMARY KEY,
     value INTEGER NOT NULL DEFAULT 0
   );
+  CREATE TABLE IF NOT EXISTS streets_plays (
+    game_id TEXT NOT NULL,
+    player_key TEXT NOT NULL,
+    plays INTEGER NOT NULL DEFAULT 1,
+    first_played_at TEXT NOT NULL DEFAULT (datetime('now')),
+    last_played_at TEXT NOT NULL DEFAULT (datetime('now')),
+    PRIMARY KEY (game_id, player_key)
+  );
 `);
+
+export const STREETS_GAME_IDS = ['streets', 'granit', 'maniac', 'catani'] as const;
+
+export function recordStreetsPlay(gameId: string, playerKey: string): void {
+  const id = gameId.trim();
+  const key = playerKey.trim();
+  if (!(STREETS_GAME_IDS as readonly string[]).includes(id)) return;
+  if (!key) return;
+  db.prepare(
+    `INSERT INTO streets_plays (game_id, player_key, plays) VALUES (?, ?, 1)
+     ON CONFLICT(game_id, player_key) DO UPDATE SET plays = plays + 1, last_played_at = datetime('now')`
+  ).run(id, key);
+}
 
 export interface NewUserPreview {
   id: number;
@@ -48,6 +69,9 @@ export interface AdminSiteStats {
   seriesLast7Days: AdminStatsDayPoint[];
   authProviders: { telegram: number; vk: number; email: number };
   gamesByWinner: { mafia: number; town: number; draw: number };
+  streetsPlayersTotal: number;
+  streetsPlaysTotal: number;
+  streetsPlayersByGame: Record<string, number>;
   system: SystemInfo;
 }
 
@@ -299,6 +323,21 @@ export function getAdminSiteStats(): AdminSiteStats {
       .get() as { telegram: number; vk: number; email: number }
   );
 
+  const streetsPlayersByGame: Record<string, number> = {};
+  for (const gameId of STREETS_GAME_IDS) {
+    streetsPlayersByGame[gameId] = (
+      db.prepare('SELECT COUNT(*) AS c FROM streets_plays WHERE game_id = ?').get(gameId) as {
+        c: number;
+      }
+    ).c;
+  }
+  const streetsPlayersTotal = (
+    db.prepare('SELECT COUNT(DISTINCT player_key) AS c FROM streets_plays').get() as { c: number }
+  ).c;
+  const streetsPlaysTotal = (
+    db.prepare('SELECT COALESCE(SUM(plays), 0) AS s FROM streets_plays').get() as { s: number }
+  ).s;
+
   return {
     usersTotal,
     usersOnline: getOnlineUserCount(),
@@ -328,6 +367,9 @@ export function getAdminSiteStats(): AdminSiteStats {
       town: countGameEnds('town'),
       draw: countGameEnds('draw'),
     },
+    streetsPlayersTotal,
+    streetsPlaysTotal,
+    streetsPlayersByGame,
     system: getSystemInfo(),
   };
 }

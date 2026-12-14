@@ -98,7 +98,7 @@ export default function StreetsCatalog({ onBack }: StreetsCatalogProps) {
             ← Все дела
           </button>
         </nav>
-        <StreetsGame content={active.content} />
+        <StreetsGame content={active.content} gameId={active.id} />
       </div>
     );
   }

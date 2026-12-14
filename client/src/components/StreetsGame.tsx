@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import type { DetectiveChoice, DetectiveGameContent } from '../content/detectiveGame';
+import { recordStreetsPlay } from '../api';
 import './StreetsGame.css';
 
 const START_SCENE_ID = 'intro';
 
 interface StreetsGameProps {
   content: DetectiveGameContent;
+  gameId?: string;
 }
 
-export default function StreetsGame({ content }: StreetsGameProps) {
+export default function StreetsGame({ content, gameId }: StreetsGameProps) {
   const [started, setStarted] = useState(false);
   const [sceneId, setSceneId] = useState(START_SCENE_ID);
   const [evidence, setEvidence] = useState<string[]>([]);
@@ -33,6 +35,9 @@ export default function StreetsGame({ content }: StreetsGameProps) {
     setSceneId(START_SCENE_ID);
     setResult(null);
     setStarted(true);
+    if (gameId) {
+      void recordStreetsPlay(gameId).catch(() => {});
+    }
   };
 
   const reset = () => {

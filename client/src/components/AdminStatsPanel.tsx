@@ -232,6 +232,39 @@ export default function AdminStatsPanel() {
           </dl>
         </article>
 
+        <article className="admin-stats-card admin-stats-card--metrics">
+          <div className="admin-stats-card-head">
+            <h5>Улицы мафии</h5>
+            <span className="muted">уникальных игроков</span>
+          </div>
+          <dl className="admin-stats-metrics">
+            <div>
+              <dt>Игроков всего</dt>
+              <dd>{formatChartInt(stats.streetsPlayersTotal ?? 0)}</dd>
+            </div>
+            <div>
+              <dt>Запусков игр</dt>
+              <dd>{formatChartInt(stats.streetsPlaysTotal ?? 0)}</dd>
+            </div>
+            <div>
+              <dt>Улицы мафии</dt>
+              <dd>{formatChartInt(stats.streetsPlayersByGame?.streets ?? 0)}</dd>
+            </div>
+            <div>
+              <dt>Гранит</dt>
+              <dd>{formatChartInt(stats.streetsPlayersByGame?.granit ?? 0)}</dd>
+            </div>
+            <div>
+              <dt>Маньяк</dt>
+              <dd>{formatChartInt(stats.streetsPlayersByGame?.maniac ?? 0)}</dd>
+            </div>
+            <div>
+              <dt>Катани</dt>
+              <dd>{formatChartInt(stats.streetsPlayersByGame?.catani ?? 0)}</dd>
+            </div>
+          </dl>
+        </article>
+
         {stats.system && (
           <article className="admin-stats-card admin-stats-card--metrics">
             <div className="admin-stats-card-head">

@@ -1,5 +1,6 @@
 import { Router } from 'express';
-import { authMiddleware, adminMiddleware, panelMiddleware } from '../auth/jwt.js';
+import { authMiddleware, adminMiddleware, panelMiddleware, verifyToken } from '../auth/jwt.js';
+import { recordStreetsPlay } from '../stats/siteStats.js';
 import { hasAdminPermission } from '../admin/permissions.js';
 import {
   getDefaultTheme,
@@ -39,6 +40,33 @@ router.get('/theme', (_req, res) => {
 
 router.get('/streets', (_req, res) => {
   res.json({ streets: getStreetsSettings() });
+});
+
+router.post('/streets/play', (req, res) => {
+  const gameId = String(req.body?.gameId ?? '').trim();
+  if (!gameId) return res.status(400).json({ error: 'Не указана игра' });
+
+  let playerKey = '';
+  const header = req.headers.authorization;
+  if (header?.startsWith('Bearer ')) {
+    try {
+      const payload = verifyToken(header.slice(7));
+      if (payload?.sub) playerKey = `u:${payload.sub}`;
+    } catch {
+      /* токен недействителен — считаем как гостя */
+    }
+  }
+
+  if (!playerKey) {
+    const visitorId = String(req.body?.visitorId ?? '').trim().slice(0, 64);
+    if (!/^[a-zA-Z0-9_-]{8,64}$/.test(visitorId)) {
+      return res.status(400).json({ error: 'Некорректный visitorId' });
+    }
+    playerKey = `v:${visitorId}`;
+  }
+
+  recordStreetsPlay(gameId, playerKey);
+  res.json({ ok: true });
 });
 
 router.put('/theme', authMiddleware, adminMiddleware, (req, res) => {
